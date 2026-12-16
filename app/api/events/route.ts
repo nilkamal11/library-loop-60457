@@ -1,6 +1,6 @@
 import { addDays, chicagoTodayKey, type EventsResponse, type LiveEvent } from '@/lib/live-event';
 import { CALENDAR_HORIZON_DAYS, calendarDays, isValidDateKey } from '@/lib/calendar-config';
-import { collectorDatabase, collectorEnv, ensureCollectorSchema, readDailyCalendarSnapshot, readLatestDailyCalendarSnapshot, writeDailyCalendarSnapshot, type StructuredSourceReceipt } from '@/lib/collector-db';
+import { collectorDatabase, collectorSecrets, ensureCollectorSchema, readDailyCalendarSnapshot, readLatestDailyCalendarSnapshot, writeDailyCalendarSnapshot, type StructuredSourceReceipt } from '@/lib/collector-db';
 import { deriveAudience } from '@/lib/event-audience';
 import { dedupeEvents } from '@/lib/event-dedupe';
 import { ZIP_CENTER, structuredSources, type FeedConfig, type FeedType } from '@/lib/source-catalog';
@@ -809,7 +809,7 @@ function normalizeSquarespace(record: UnknownRecord, feed: FeedConfig, start: st
   };
 }
 
-const FETCH_AGENT = 'LibraryLoop/1.0 (+https://library-loop-60457.nilkamals463352.chatgpt.site/)';
+const FETCH_AGENT = 'LibraryLoop/1.0 (+https://github.com/nilkamal11/library-loop-60457)';
 const robotsCache = new Map<string, Promise<string>>();
 
 async function sameOriginFetch(url: URL, accept: string, timeout = 12000) {
@@ -1122,11 +1122,11 @@ export async function GET(request: Request) {
   const snapshotKey = `${start}|${days}`;
   const refresh = query.get('refresh') === '1';
   if (refresh) {
-    const secret = (await collectorEnv()).LIBRARY_LOOP_INGEST_TOKEN;
-    if (!secret) return Response.json({ error: 'Calendar refresh authentication is not configured' }, { status: 503 });
+    const secrets = await collectorSecrets();
+    if (!secrets.length) return Response.json({ error: 'Calendar refresh authentication is not configured' }, { status: 503 });
     const authorization = request.headers.get('authorization') ?? '';
     const supplied = authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
-    if (!supplied || !(await equalSecret(supplied, secret))) {
+    if (!supplied || !(await Promise.all(secrets.map(key => equalSecret(supplied, key)))).some(Boolean)) {
       return Response.json({ error: 'Calendar refresh is not authorized' }, { status: 401 });
     }
   }

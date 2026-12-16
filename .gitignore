@@ -45,3 +45,9 @@ next-env.d.ts
 /.work/
 /collector/runs/
 *.tsbuildinfo
+
+# Local run history and installation details
+*.log
+*.batch.json
+*.audit.json
+*.local.json

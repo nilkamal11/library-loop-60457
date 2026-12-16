@@ -1,0 +1,103 @@
+source_id,name,collection,adapter,kind
+green-hills,Green Hills Public Library District,feed,librarycalendar,Library
+prairie-trails,Prairie Trails Public Library District,feed,librarycalendar,Library
+oak-lawn-library,Oak Lawn Public Library,feed,librarycalendar,Library
+palos-heights-library,Palos Heights Public Library,feed,librarycalendar,Library
+la-grange,La Grange Public Library,feed,librarycalendar,Library
+alsip-merrionette,Alsip-Merrionette Park Public Library District,feed,librarycalendar,Library
+evergreen-park-library,Evergreen Park Public Library,feed,librarycalendar,Library
+thomas-ford,Thomas Ford Memorial Library,feed,librarycalendar,Library
+orland-park-library,Orland Park Public Library,feed,librarycalendar,Library
+bridgeview,Bridgeview Public Library,feed,tribe,Library
+mccook,McCook Public Library District,feed,tribe,Library
+indian-prairie-library,Indian Prairie Public Library District,feed,civicplus,Library
+north-riverside-library,North Riverside Public Library District,feed,tribe,Library
+acorn-library,Acorn Public Library District,feed,tribe,Library
+westmont-library,Westmont Public Library,feed,civicplus,Library
+chicago-ridge-library,Chicago Ridge Public Library,feed,communico,Library
+chicago-public-library,Chicago Public Library,feed,bibliocommons,Library
+stickney-forest-view-library,Stickney-Forest View Public Library District,feed,civicplus,Library
+riverside-library,Riverside Public Library,feed,civicplus,Library
+brookfield-library,Linda Sokol Francis Brookfield Library,feed,communico,Library
+hinsdale-library,Hinsdale Public Library,feed,communico,Library
+clarendon-hills-library,Clarendon Hills Public Library,feed,civicplus,Library
+berwyn-library,Berwyn Public Library,feed,civicplus,Library
+midlothian-library,Midlothian Public Library,feed,librarycalendar,Library
+blue-island-library,Blue Island Public Library,feed,librarycalendar,Library
+cicero-library,Cicero Public Library,feed,librarycalendar,Library
+westchester-library,Westchester Public Library,feed,civicplus,Library
+broadview-library,Broadview Public Library District,feed,civicplus,Library
+calumet-park-library,Calumet Park Public Library,feed,mycalendar,Library
+lemont-library,Lemont Public Library District,feed,communico,Library
+homer-township-library,Homer Township Public Library District,feed,librarycalendar,Library
+oak-park-library,Oak Park Public Library,feed,librarycalendar,Library
+downers-grove-library,Downers Grove Public Library,feed,communico,Library
+tinley-park-library,Tinley Park Public Library,feed,communico,Library
+hillside-library,Hillside Public Library,feed,librarycalendar,Library
+woodridge-library,Woodridge Public Library,feed,librarycalendar,Library
+river-forest-library,River Forest Public Library,feed,librarycalendar,Library
+riverdale-library,Riverdale Public Library District,feed,tribe,Library
+fountaindale-library,Fountaindale Public Library District,feed,communico,Library
+lisle-library,Lisle Library District,feed,librarycalendar,Library
+mokena-library,Mokena Community Public Library District,feed,librarycalendar,Library
+elmhurst-library,Elmhurst Public Library,feed,civicplus,Library
+villa-park-library,Villa Park Public Library,feed,librarycalendar,Library
+northlake-library,Northlake Public Library District,feed,tribe,Library
+homewood-library,Homewood Public Library District,feed,librarycalendar,Library
+white-oak-library,White Oak Library District,feed,librarycalendar,Library
+elmwood-park-library,Elmwood Park Public Library,feed,librarycalendar,Library
+south-holland-library,South Holland Public Library,feed,librarycalendar,Library
+river-grove-library,River Grove Public Library District,feed,civicplus,Library
+helen-plum-library,Helen Plum Library,feed,librarycalendar,Library
+franklin-park-library,Franklin Park Public Library District,feed,tribe,Library
+flossmoor-library,Flossmoor Public Library,feed,librarycalendar,Library
+naperville-library,Naperville Public Library,feed,librarycalendar,Library
+fpdcc,Forest Preserves of Cook County,feed,tribe,Forest preserve
+lake-katherine,Lake Katherine Nature Center,feed,civicplus,Forest preserve
+western-springs-community,Western Springs Community Events,feed,civicplus,Recreation
+willow-springs-village-events,Willow Springs Village Events,feed,rss,Recreation
+chicago-ridge-parks,Chicago Ridge Park District,feed,tribe,Park district
+summit-parks,Summit Park District,feed,tribe,Park district
+oak-lawn-parks,Oak Lawn Park District,feed,tribe,Park district
+lyons-parks,Village of Lyons Parks & Recreation,feed,tribe,Recreation
+westmont-parks,Westmont Park District,feed,tribe,Park district
+lemont-parks,Lemont Park District,feed,tribe,Park district
+oak-park-parks,Park District of Oak Park,feed,tribe,Park district
+tinley-parks,Tinley Park-Park District,feed,tribe,Park district
+woodridge-parks,Woodridge Park District,feed,tribe,Park district
+dolton-parks,Dolton Park District,feed,tribe,Park district
+hf-parks,Homewood-Flossmoor Park District,feed,tribe,Park district
+evergreen-rec,Evergreen Park Recreation,feed,civicplus,Recreation
+evergreen-youth,Evergreen Park Youth Programs,feed,civicplus,Recreation
+palos-heights-rec,Palos Heights Parks & Recreation,feed,civicplus,Recreation
+indian-head-rec,Indian Head Park Recreation,feed,civicplus,Recreation
+bedford-parks,Bedford Park District,feed,civicplus,Park district
+burbank-parks,Burbank Park District,feed,civicplus,Park district
+palos-park-rec,Palos Park Recreation & Parks,feed,civicplus,Recreation
+north-riverside-rec,North Riverside Parks & Recreation,feed,civicplus,Recreation
+riverside-rec,Riverside Parks & Recreation,feed,civicplus,Recreation
+beverly-arts-center,Beverly Arts Center,feed,tribe,Recreation
+forest-park-parks,Forest Park Park District,feed,squarespace,Park district
+maywood-parks,Maywood Park District,feed,squarespace,Park district
+lisle-parks,Lisle Park District,feed,civicplus,Park district
+villa-park-events,Villa Park Parks & Recreation,feed,civicplus,Recreation
+elmwood-park-rec,Elmwood Park Parks & Recreation,feed,civicplus,Recreation
+chicago-park-district,Chicago Park District,feed,socrata,Park district
+kiddo-chicago,KiddoChicago,feed,kiddo,Family guide
+justice-public-library,Justice Public Library District,browser,browser,Library
+bedford-park-public-library,Bedford Park Public Library District,browser,browser,Library
+hodgkins-public-library,Hodgkins Public Library District,browser,browser,Library
+summit-public-library,Summit Public Library District,browser,browser,Library
+palos-park-public-library,Palos Park Public Library,browser,browser,Library
+hometown-public-library,Hometown Public Library,browser,browser,Library
+lyons-public-library,Lyons Public Library,browser,browser,Library
+crestwood-public-library,Crestwood Public Library District,browser,browser,Library
+la-grange-park-public-library,La Grange Park Public Library District,browser,browser,Library
+william-leonard-public-library,William Leonard Public Library District,browser,browser,Library
+forest-park-public-library,Forest Park Public Library,browser,browser,Library
+bellwood-public-library,Bellwood Public Library,browser,browser,Library
+maywood-public-library,Maywood Public Library District,browser,browser,Library
+markham-public-library,Markham Public Library,browser,browser,Library
+melrose-park-public-library,Melrose Park Public Library,browser,browser,Library
+berkeley-public-library,Berkeley Public Library,browser,browser,Library
+harvey-public-library,Harvey Public Library District,browser,browser,Library

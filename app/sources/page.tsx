@@ -165,8 +165,8 @@ const parameterGroups = [
 const stack = [
   ['Application', `Next ${packageInfo.dependencies.next}, React ${packageInfo.dependencies.react}, TypeScript ${packageInfo.devDependencies.typescript}`],
   ['Build/runtime', `Vinext ${packageInfo.devDependencies.vinext}, Vite ${packageInfo.devDependencies.vite}, Cloudflare Workers`],
-  ['Hosting/data', 'OpenAI Sites with a Cloudflare D1 persisted read model'],
-  ['Deployment tools', `OpenAI Sites plugin 0.2.0, Cloudflare Vite plugin ${packageInfo.devDependencies['@cloudflare/vite-plugin']}, Wrangler ${packageInfo.devDependencies.wrangler}`],
+  ['Hosting/data', 'Cloudflare D1 with indexed event and source records'],
+  ['Deployment tools', `Cloudflare Vite plugin ${packageInfo.devDependencies['@cloudflare/vite-plugin']}, Wrangler ${packageInfo.devDependencies.wrangler}`],
   ['React build', `Vite React plugin ${packageInfo.devDependencies['@vitejs/plugin-react']}, React Server Components plugin ${packageInfo.devDependencies['@vitejs/plugin-rsc']}`],
   ['Styling', `Custom responsive CSS through the Tailwind/PostCSS ${packageInfo.devDependencies.tailwindcss} toolchain`],
   ['Collection', `Node.js ${packageInfo.engines.node}, Playwright Core ${packageInfo.devDependencies['playwright-core']}, JavaScript ES modules`],
@@ -268,7 +268,7 @@ export default function SourcesPage() {
         </section>
 
         <section id="code" className="reference-section code-panel" aria-labelledby="code-title">
-          <div><p className="kicker">Source code</p><h2 id="code-title">Project repository on GitHub</h2><p>The owner-controlled repository includes the application, collectors, source manifests, tests, database migrations, documentation, and PowerShell scheduled-task entry point. Access follows the repository’s permissions.</p><div className="code-actions"><a className="official-link" href="https://github.com/nilkamal11/library-loop-60457" target="_blank" rel="noopener noreferrer">Open the GitHub repository <span aria-hidden="true">↗</span></a><a href="https://github.com/nilkamal11/library-loop-60457/blob/main/docs/SOURCES_AND_TECH.md" target="_blank" rel="noopener noreferrer">Read the technical reference</a></div></div>
+          <div><p className="kicker">Source code</p><h2 id="code-title">Project repository on GitHub</h2><p>The repository includes the application, collectors, source manifests, tests, database migrations, documentation, and PowerShell scheduled-task entry point. Access follows the repository’s permissions.</p><div className="code-actions"><a className="official-link" href="https://github.com/nilkamal11/library-loop-60457" target="_blank" rel="noopener noreferrer">Open the GitHub repository <span aria-hidden="true">↗</span></a><a href="https://github.com/nilkamal11/library-loop-60457/blob/main/docs/SOURCES_AND_TECH.md" target="_blank" rel="noopener noreferrer">Read the technical reference</a></div></div>
         </section>
 
         <a className="back-to-events" href="/">← Back to events</a>

@@ -40,7 +40,7 @@ function searchable(event: LiveEvent) {
   return [event.title, event.source, event.sourceKind, event.venue, event.ages, event.category, event.description].join(' ').toLowerCase();
 }
 
-export default function CalendarExplorer({ initialData }: { initialData: CalendarPayload }) {
+export default function CalendarExplorer({ initialData, example = false }: { initialData: CalendarPayload; example?: boolean }) {
   const [data, setData] = useState(initialData);
   const [query, setQuery] = useState('');
   const [date, setDate] = useState('all');
@@ -224,7 +224,7 @@ export default function CalendarExplorer({ initialData }: { initialData: Calenda
 
   return (
     <>
-      <SiteHeader active="events" radius={radius} />
+      <SiteHeader active="events" radius={radius} example={example} />
       <main id="main-content">
       <section className="intro" aria-labelledby="page-title">
         <div>
@@ -236,9 +236,9 @@ export default function CalendarExplorer({ initialData }: { initialData: Calenda
       </section>
 
       <section className={`health-banner ${data.health}`} aria-live="polite">
-        <div><strong>{healthLabel}</strong><span>{data.message}</span></div>
+        <div><strong>{example ? 'Saved example' : healthLabel}</strong><span>{data.message}</span></div>
         <p>Saved {formatSavedAt(data.updatedAt)} · {data.sourceStatus.connected}/{data.sourceStatus.attempted} responding · {data.sourceStatus.empty} with no matching events{data.sourceStatus.retained ? ` · ${data.sourceStatus.retained} retained or partial` : ''}{data.sourceStatus.failed ? ` · ${data.sourceStatus.failed} unavailable` : ''}{data.structuredSnapshot ? ` · collection window ${formatShortDate(data.structuredSnapshot.start)}–${formatShortDate(data.structuredSnapshot.end)}` : ''}</p>
-        {(data.health !== 'current' || retryError) && <button type="button" onClick={retry} disabled={refreshing}>{refreshing ? 'Checking…' : 'Retry saved feed'}</button>}
+        {!example && (data.health !== 'current' || retryError) && <button type="button" onClick={retry} disabled={refreshing}>{refreshing ? 'Checking…' : 'Retry saved feed'}</button>}
         {retryError && <small>{retryError}</small>}
       </section>
 
@@ -280,7 +280,7 @@ export default function CalendarExplorer({ initialData }: { initialData: Calenda
         {limit < filteredEvents.length && <button className="more-button" type="button" onClick={() => setLimit((value) => value + PAGE_SIZE)}>Show {Math.min(PAGE_SIZE, filteredEvents.length - limit)} more events</button>}
       </section>
       </main>
-      <footer><strong>Library Loop</strong><span>Updated daily from saved public calendar listings. Organizers control availability and last-minute changes.</span><a href="/sources">Sources &amp; technology</a></footer>
+      <footer><strong>Library Loop</strong><span>{example ? 'This sample preserves the original schedule. Check the organizer’s page before making plans.' : 'Updated daily from public calendar listings. Organizers control availability and last-minute changes.'}</span><a href={example ? '#sources' : '/sources'}>{example ? 'Source report' : 'Sources & technology'}</a></footer>
       {selected && <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) closeDialog(); }}>
         <section ref={dialogRef} className="event-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
           <button ref={closeRef} className="dialog-close" type="button" onClick={closeDialog} aria-label="Close event details">×</button>

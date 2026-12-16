@@ -1,0 +1,103 @@
+"source_id","name","previous","current","newly_unavailable","recovered","volume_drop"
+"green-hills","Green Hills Public Library District",0,0,FALSE,FALSE,FALSE
+"prairie-trails","Prairie Trails Public Library District",0,0,FALSE,FALSE,FALSE
+"oak-lawn-library","Oak Lawn Public Library",0,0,FALSE,FALSE,FALSE
+"palos-heights-library","Palos Heights Public Library",0,0,FALSE,FALSE,FALSE
+"la-grange","La Grange Public Library",0,0,FALSE,FALSE,FALSE
+"alsip-merrionette","Alsip-Merrionette Park Public Library District",0,0,FALSE,FALSE,FALSE
+"evergreen-park-library","Evergreen Park Public Library",0,0,FALSE,FALSE,FALSE
+"thomas-ford","Thomas Ford Memorial Library",0,0,FALSE,FALSE,FALSE
+"orland-park-library","Orland Park Public Library",0,0,FALSE,FALSE,FALSE
+"bridgeview","Bridgeview Public Library",8,8,FALSE,FALSE,FALSE
+"mccook","McCook Public Library District",0,7,FALSE,FALSE,FALSE
+"indian-prairie-library","Indian Prairie Public Library District",29,29,FALSE,FALSE,FALSE
+"north-riverside-library","North Riverside Public Library District",11,11,FALSE,FALSE,FALSE
+"acorn-library","Acorn Public Library District",9,11,FALSE,FALSE,FALSE
+"westmont-library","Westmont Public Library",19,19,FALSE,FALSE,FALSE
+"chicago-ridge-library","Chicago Ridge Public Library",2,37,FALSE,FALSE,FALSE
+"chicago-public-library","Chicago Public Library",0,0,FALSE,FALSE,FALSE
+"stickney-forest-view-library","Stickney-Forest View Public Library District",4,12,FALSE,FALSE,FALSE
+"riverside-library","Riverside Public Library",10,10,FALSE,FALSE,FALSE
+"brookfield-library","Linda Sokol Francis Brookfield Library",18,36,FALSE,FALSE,FALSE
+"hinsdale-library","Hinsdale Public Library",9,13,FALSE,FALSE,FALSE
+"clarendon-hills-library","Clarendon Hills Public Library",6,9,FALSE,FALSE,FALSE
+"berwyn-library","Berwyn Public Library",3,10,FALSE,FALSE,FALSE
+"midlothian-library","Midlothian Public Library",0,0,FALSE,FALSE,FALSE
+"blue-island-library","Blue Island Public Library",0,0,FALSE,FALSE,FALSE
+"cicero-library","Cicero Public Library",0,0,FALSE,FALSE,FALSE
+"westchester-library","Westchester Public Library",1,12,FALSE,FALSE,FALSE
+"broadview-library","Broadview Public Library District",3,12,FALSE,FALSE,FALSE
+"calumet-park-library","Calumet Park Public Library",0,0,FALSE,FALSE,FALSE
+"lemont-library","Lemont Public Library District",21,21,FALSE,FALSE,FALSE
+"homer-township-library","Homer Township Public Library District",0,0,FALSE,FALSE,FALSE
+"oak-park-library","Oak Park Public Library",0,0,FALSE,FALSE,FALSE
+"downers-grove-library","Downers Grove Public Library",38,40,FALSE,FALSE,FALSE
+"tinley-park-library","Tinley Park Public Library",28,29,FALSE,FALSE,FALSE
+"hillside-library","Hillside Public Library",0,0,FALSE,FALSE,FALSE
+"woodridge-library","Woodridge Public Library",0,0,FALSE,FALSE,FALSE
+"river-forest-library","River Forest Public Library",0,0,FALSE,FALSE,FALSE
+"riverdale-library","Riverdale Public Library District",0,13,FALSE,FALSE,FALSE
+"fountaindale-library","Fountaindale Public Library District",85,85,FALSE,FALSE,FALSE
+"lisle-library","Lisle Library District",0,0,FALSE,FALSE,FALSE
+"mokena-library","Mokena Community Public Library District",0,0,FALSE,FALSE,FALSE
+"elmhurst-library","Elmhurst Public Library",20,20,FALSE,FALSE,FALSE
+"villa-park-library","Villa Park Public Library",0,0,FALSE,FALSE,FALSE
+"northlake-library","Northlake Public Library District",10,10,TRUE,FALSE,FALSE
+"homewood-library","Homewood Public Library District",0,0,FALSE,FALSE,FALSE
+"white-oak-library","White Oak Library District",0,0,FALSE,FALSE,FALSE
+"elmwood-park-library","Elmwood Park Public Library",0,0,FALSE,FALSE,FALSE
+"south-holland-library","South Holland Public Library",0,0,FALSE,FALSE,FALSE
+"river-grove-library","River Grove Public Library District",2,7,FALSE,FALSE,FALSE
+"helen-plum-library","Helen Plum Library",0,0,FALSE,FALSE,FALSE
+"franklin-park-library","Franklin Park Public Library District",13,15,FALSE,FALSE,FALSE
+"flossmoor-library","Flossmoor Public Library",0,0,FALSE,FALSE,FALSE
+"naperville-library","Naperville Public Library",0,0,FALSE,FALSE,FALSE
+"fpdcc","Forest Preserves of Cook County",0,0,FALSE,FALSE,FALSE
+"lake-katherine","Lake Katherine Nature Center",0,0,FALSE,FALSE,FALSE
+"western-springs-community","Western Springs Community Events",0,0,FALSE,FALSE,FALSE
+"willow-springs-village-events","Willow Springs Village Events",2,3,FALSE,FALSE,FALSE
+"chicago-ridge-parks","Chicago Ridge Park District",0,0,FALSE,FALSE,FALSE
+"summit-parks","Summit Park District",0,0,FALSE,FALSE,FALSE
+"oak-lawn-parks","Oak Lawn Park District",4,4,FALSE,FALSE,FALSE
+"lyons-parks","Village of Lyons Parks & Recreation",0,0,FALSE,FALSE,FALSE
+"westmont-parks","Westmont Park District",8,8,FALSE,FALSE,FALSE
+"lemont-parks","Lemont Park District",0,1,FALSE,FALSE,FALSE
+"oak-park-parks","Park District of Oak Park",34,34,FALSE,FALSE,FALSE
+"tinley-parks","Tinley Park-Park District",8,5,FALSE,FALSE,FALSE
+"woodridge-parks","Woodridge Park District",1,0,FALSE,FALSE,FALSE
+"dolton-parks","Dolton Park District",0,0,FALSE,FALSE,FALSE
+"hf-parks","Homewood-Flossmoor Park District",2,2,TRUE,FALSE,FALSE
+"evergreen-rec","Evergreen Park Recreation",11,11,FALSE,FALSE,FALSE
+"evergreen-youth","Evergreen Park Youth Programs",0,0,FALSE,FALSE,FALSE
+"palos-heights-rec","Palos Heights Parks & Recreation",0,0,FALSE,FALSE,FALSE
+"indian-head-rec","Indian Head Park Recreation",0,0,FALSE,FALSE,FALSE
+"bedford-parks","Bedford Park District",0,0,FALSE,FALSE,FALSE
+"burbank-parks","Burbank Park District",0,0,FALSE,FALSE,FALSE
+"palos-park-rec","Palos Park Recreation & Parks",0,0,FALSE,FALSE,FALSE
+"north-riverside-rec","North Riverside Parks & Recreation",0,0,FALSE,FALSE,FALSE
+"riverside-rec","Riverside Parks & Recreation",0,0,FALSE,FALSE,FALSE
+"beverly-arts-center","Beverly Arts Center",0,0,FALSE,FALSE,FALSE
+"forest-park-parks","Forest Park Park District",0,0,FALSE,FALSE,FALSE
+"maywood-parks","Maywood Park District",0,0,FALSE,FALSE,FALSE
+"lisle-parks","Lisle Park District",0,0,FALSE,FALSE,FALSE
+"villa-park-events","Villa Park Parks & Recreation",0,0,FALSE,FALSE,FALSE
+"elmwood-park-rec","Elmwood Park Parks & Recreation",0,0,FALSE,FALSE,FALSE
+"chicago-park-district","Chicago Park District",25,57,FALSE,FALSE,FALSE
+"kiddo-chicago","KiddoChicago",0,1068,FALSE,FALSE,FALSE
+"justice-public-library","Justice Public Library District",0,0,FALSE,FALSE,FALSE
+"bedford-park-public-library","Bedford Park Public Library District",0,0,FALSE,FALSE,FALSE
+"hodgkins-public-library","Hodgkins Public Library District",0,0,FALSE,FALSE,FALSE
+"summit-public-library","Summit Public Library District",0,0,FALSE,FALSE,FALSE
+"palos-park-public-library","Palos Park Public Library",0,0,FALSE,FALSE,FALSE
+"hometown-public-library","Hometown Public Library",0,0,FALSE,FALSE,FALSE
+"lyons-public-library","Lyons Public Library",0,0,FALSE,FALSE,FALSE
+"crestwood-public-library","Crestwood Public Library District",0,0,FALSE,FALSE,FALSE
+"la-grange-park-public-library","La Grange Park Public Library District",0,0,FALSE,FALSE,FALSE
+"william-leonard-public-library","William Leonard Public Library District",0,0,FALSE,FALSE,FALSE
+"forest-park-public-library","Forest Park Public Library",0,0,FALSE,FALSE,FALSE
+"bellwood-public-library","Bellwood Public Library",0,8,FALSE,FALSE,FALSE
+"maywood-public-library","Maywood Public Library District",0,0,FALSE,FALSE,FALSE
+"markham-public-library","Markham Public Library",0,0,FALSE,FALSE,FALSE
+"melrose-park-public-library","Melrose Park Public Library",0,0,FALSE,FALSE,FALSE
+"berkeley-public-library","Berkeley Public Library",0,0,FALSE,FALSE,FALSE
+"harvey-public-library","Harvey Public Library District",0,0,FALSE,FALSE,FALSE

@@ -1,0 +1,58 @@
+{
+  "updatedAt": "2026-12-15T20:37:47.371Z",
+  "window": {
+    "start": "2026-12-15",
+    "end": "2027-02-12",
+    "days": 60
+  },
+  "sourceStatus": {
+    "attempted": 85,
+    "connected": 50,
+    "empty": 14,
+    "failed": 35,
+    "failedSources": [
+      "Green Hills Public Library District",
+      "Prairie Trails Public Library District",
+      "Oak Lawn Public Library",
+      "Palos Heights Public Library",
+      "La Grange Public Library",
+      "Alsip-Merrionette Park Public Library District",
+      "Evergreen Park Public Library",
+      "Thomas Ford Memorial Library",
+      "Orland Park Public Library",
+      "Chicago Public Library",
+      "Riverside Public Library",
+      "Midlothian Public Library",
+      "Blue Island Public Library",
+      "Cicero Public Library",
+      "Homer Township Public Library District",
+      "Oak Park Public Library",
+      "Hillside Public Library",
+      "Woodridge Public Library",
+      "River Forest Public Library",
+      "Lisle Library District",
+      "Mokena Community Public Library District",
+      "Villa Park Public Library",
+      "Northlake Public Library District",
+      "Homewood Public Library District",
+      "White Oak Library District",
+      "Elmwood Park Public Library",
+      "South Holland Public Library",
+      "Helen Plum Library",
+      "Flossmoor Public Library",
+      "Naperville Public Library",
+      "Forest Preserves of Cook County",
+      "Park District of Oak Park",
+      "Homewood-Flossmoor Park District",
+      "Forest Park Park District",
+      "Maywood Park District"
+    ],
+    "retained": 4,
+    "retainedSources": [
+      "Riverside Public Library",
+      "Northlake Public Library District",
+      "Park District of Oak Park",
+      "Homewood-Flossmoor Park District"
+    ]
+  }
+}

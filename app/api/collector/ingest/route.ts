@@ -1,4 +1,4 @@
-import { collectorDatabase, collectorEnv, collectorRunExists, ensureCollectorSchema, writeCollectorBatch } from '@/lib/collector-db';
+import { collectorDatabase, collectorSecrets, collectorRunExists, ensureCollectorSchema, writeCollectorBatch } from '@/lib/collector-db';
 import { parseCollectorBatch } from '@/lib/collector-contract';
 import { MAX_INGEST_BODY_BYTES } from '@/lib/collector-limits.mjs';
 
@@ -32,12 +32,13 @@ export async function POST(request: Request) {
   if (!/^\d{10}$/.test(timestamp) || Math.abs(Date.now() / 1000 - timestampNumber) > MAX_CLOCK_SKEW_SECONDS) {
     return Response.json({ error: 'Stale or invalid request timestamp' }, { status: 401 });
   }
-  const secret = (await collectorEnv()).LIBRARY_LOOP_INGEST_TOKEN;
-  if (!secret) return Response.json({ error: 'Collector authentication is not configured' }, { status: 503 });
+  const secrets = await collectorSecrets();
+  if (!secrets.length) return Response.json({ error: 'Collector authentication is not configured' }, { status: 503 });
 
   const rawBody = await request.text();
   if (new TextEncoder().encode(rawBody).byteLength > MAX_INGEST_BODY_BYTES) return Response.json({ error: 'Payload too large' }, { status: 413 });
-  if (!/^[a-f0-9]{64}$/.test(signature) || !equalHex(signature, await expectedSignature(secret, timestamp, rawBody))) {
+  const signatures = await Promise.all(secrets.map(key => expectedSignature(key, timestamp, rawBody)));
+  if (!/^[a-f0-9]{64}$/.test(signature) || !signatures.some(expected => equalHex(signature, expected))) {
     return Response.json({ error: 'Invalid collector signature' }, { status: 401 });
   }
 

@@ -1,4 +1,4 @@
-# Library Loop rebuild requirements
+# Library Loop behavior and acceptance checks
 
 ## Product
 
@@ -16,7 +16,7 @@
 - Merge the newest usable structured snapshot with the overnight browser-source snapshots, then filter to the requested range.
 - Persist structured calendars as indexed event rows with bounded run retention so a 60-day run does not depend on one oversized database record.
 - A missed exact date-key snapshot must not collapse the product to the 17-source overnight lane. Serve the newest overlapping saved snapshot and label partial or stale coverage honestly.
-- Keep operational coverage (80 structured plus 17 overnight sources) separate from the larger researched directory inventory.
+- Keep operational coverage (85 structured plus 17 overnight sources) separate from the larger researched directory inventory.
 - Preserve last-known-good events for empty, failed, or blocked sources. Ignore equal-timestamp and older writes.
 - A successful browser-page read that cannot prove complete horizon coverage must merge into, rather than replace, that source's later last-known-good events.
 - Show snapshot time, snapshot coverage dates, attempted sources, responding sources, empty sources, failed/blocked sources, and retained sources with consistent denominators.
@@ -34,8 +34,8 @@
 
 ## Operations and acceptance
 
-- Preserve the existing Sites project, D1 binding, reviewed source manifests, signed ingestion, collector tests, and external 2:15 AM / 4:00 AM schedule behavior.
+- Preserve the D1 binding, reviewed source manifests, signed ingestion, collector tests, and external 2:15 AM / 4:00 AM schedule behavior.
 - The Windows wrapper must not treat routine package-manager stderr as a failed collector. A successful upload must proceed to the structured-snapshot refresh.
-- The structured refresh action must require authorization; a public visitor must not be able to trigger an 80-source fan-out.
+- The structured refresh action must require authorization; a public visitor must not be able to trigger an 85-source fan-out.
 - Keep Node 22.18+, pnpm 11, Cloudflare-compatible Vinext output, runtime secrets outside Git, and CI checks for tests, lint, TypeScript, and build.
 - Acceptance requires a fresh deployed load with real events, truthful coverage, working filters, event details and official links, a retryable degraded state, desktop and 390px mobile verification, and no browser console errors.

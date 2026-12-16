@@ -1,63 +1,64 @@
-# Library Loop 60457
+# Library Loop
 
-Library Loop is a rolling 60-day calendar of public library, park, recreation, nature, and family events within 15 miles of ZIP 60457. The default view is for children and families whose interests overlap ages 7–16; clearly teen-only events are opt-in.
+I built Library Loop so my daughter and I could find something fun to do on a free afternoon. In Chicago’s southwest suburbs, the library in the next town can be closer than the other end of our own neighborhood. I wanted to see what was happening nearby without checking a dozen different calendars. Now I share one link with friends in the neighborhood when we make plans.
 
-Live site: [library-loop-60457.nilkamals463352.chatgpt.site](https://library-loop-60457.nilkamals463352.chatgpt.site/)
+**[Try the calendar](https://github.com/nilkamal11/library-loop-60457/archive/refs/heads/main.zip)** · [Read the case study](docs/CASE_STUDY.md) · [View the five-page PDF](docs/Library_Loop.pdf) · [Browse all 102 sources](docs/SOURCES.md) · [Review the R analysis](workflow/check_calendar.R)
 
-Sources and technology: [public source directory](https://library-loop-60457.nilkamals463352.chatgpt.site/sources) · [`docs/SOURCES_AND_TECH.md`](docs/SOURCES_AND_TECH.md)
+![Two calendar results showing a library play session and a snow globe workshop, including time, distance and registration information](docs/event-sample.png)
 
-The complete product, data, safety, operations, and acceptance requirements are recorded in [`REQUIREMENTS.md`](REQUIREMENTS.md).
+## Explore the calendar
 
-## How it works
+[Download the project ZIP](https://github.com/nilkamal11/library-loop-60457/archive/refs/heads/main.zip), unzip it and open **index.html** in a recent browser. The calendar and source report work offline. The example uses a saved 60-day window so the results stay reproducible. Check the organizer’s page for current availability.
 
-Normal page loads read one persisted calendar from Cloudflare D1. They never wait for or trigger a live fan-out to dozens of external sites.
+Try the five-mile filter, then pick the 16th day of the saved window. Five options remain, including the two above. One came directly from Chicago Ridge Public Library. The other came through KiddoChicago, which pointed us to the Forest Preserve District of Cook County. I keep the source and the organizer separate so we know where to register.
 
-Two reviewed collection lanes update that saved calendar:
+Select **Source report** and filter by **Changed status**. Two sources stopped responding while their saved listings stayed visible. Counting events alone would have missed both failures.
 
-1. An authenticated hosted refresh reads configured official structured feeds, applies strict youth/family evidence rules, validates HTTPS and same-origin redirects, honors robots.txt, and preserves last-known-good records when a source fails or unexpectedly returns no usable events.
-2. A local overnight Playwright collector covers configured official public pages that do not offer dependable structured feeds. It validates and signs each batch before uploading it to the production ingest endpoint.
+## How the calendar works
 
-The visitor read model selects the newest saved structured run that covers the requested dates, reads its indexed event rows, merges the current overnight snapshot, removes duplicates, and reports partial or stale coverage honestly. Visitors can switch among the next 7, 30, or 60 days and narrow to a month or exact date without triggering external collection.
+My nightly workflow checks **85 structured feeds** and **17 public library websites**. Together they cover 70 library sources, 16 park districts, 13 recreation and arts calendars, two nature and forest preserve sources and one family guide. The [full directory](docs/SOURCES.md) lists the collection method, result and saved count for each source.
 
-Structured runs are stored as normalized event rows rather than one oversized JSON record. The three newest structured runs plus the newest widest-window run are retained for safe fallback, and incomplete browser-page reads merge with existing source events instead of erasing later last-known-good listings.
+![How the two collection methods feed the calendar and the source quality report](docs/workflow.svg)
 
-## Local development
+| Step | What I check | Implementation |
+|---|---|---|
+| Extract | Read JSON, iCalendar, RSS and public pages. Record empty responses separately from failures. | [Feed adapters](app/api/events/route.ts) · [Browser collector](collector/run.mjs) |
+| Transform | Convert times to Chicago time, check age guidance and keep distinct sessions of recurring programs. | [Normalization](collector/normalize.mjs) · [Audience rules](lib/event-audience.ts) |
+| Load | Store indexed events and source outcomes in Cloudflare D1. Keep future sessions when a page scan is incomplete. | [Storage](lib/collector-db.ts) · [SQL migrations](drizzle) |
+| Display | Merge the saved results, remove duplicates and filter by date, interest and distance. | [Calendar assembly](lib/calendar-merge.ts) · [React calendar](app/calendar-explorer.tsx) |
+| Verify | Compare only days shared by consecutive windows. Flag changes in availability and large drops in matching listings. | [Nightly checks](scripts/audit-calendar.mjs) · [R verification](workflow/check_calendar.R) |
 
-The Cloudflare-bound application must be previewed with the Sites development runtime:
+The 2:15 a.m. Central task runs the collectors. A separate 4:00 a.m. task retries unfinished work. If only the report failed, it can rebuild the report without collecting the events again. The [runbook](collector/RUNBOOK.md) describes the schedule, installation and recovery steps.
 
-```powershell
-pnpm install
+## Reproduce the results in R
+
+The sample contains **2,483 saved listings**. The default view hides teen-only activities, leaving **1,928**. Of 102 sources checked, 65 responded, including 27 with no matches. The remaining 37 were unavailable. Saved listings can include previously collected sessions and schedule notices.
+
+Run these commands from the project root with R and the `jsonlite` package installed.
+
+```sh
+cd workflow
+Rscript check_calendar.R
+```
+
+The [workflow guide](workflow/README.md) explains the inputs and validation rules. Inspect the [five family results](workflow/output/family_example.csv), [coverage table](workflow/output/coverage.csv), [daily totals](workflow/output/daily_counts.csv), [source counts](workflow/output/source_check.csv) or [changes by source](workflow/output/source_changes.csv) directly on GitHub.
+
+## Run the application
+
+The download includes both the standalone example and the application that collects and stores new listings. The example needs no setup. To work on the application, use Node.js 22.18 or newer and pnpm 11.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm test:collector
+pnpm test:calendar
+pnpm build:example
 pnpm dev
 ```
 
-Run the complete validation set before publishing:
+The development server uses a local database. It starts empty until you load data. See the [setup guide](docs/SETUP.md) for the local sample, deployment, authentication and verification. The [technical reference](docs/SOURCES_AND_TECH.md) covers collection limits and how source failures are handled.
 
-```powershell
-pnpm test:collector
-pnpm test:calendar
-pnpm exec tsc --noEmit
-pnpm lint
-pnpm build
-```
+## What I’m building next
 
-`pnpm start` is also safe for a production-bundle smoke test. Without Cloudflare bindings it renders the explicit unavailable state instead of querying D1.
+I’d like Library Loop to learn from my daughter’s ratings after each outing. For example, if she loved making snow globes, a terrarium workshop might be a good suggestion because both let her build something to take home.
 
-## Collection safety
-
-Only reviewed HTTPS sources in the configured manifests are allowed. The collectors stop on blocked robots paths, cross-origin redirects, login or access-denied pages, CAPTCHAs, challenge HTML, stale writes, or ambiguous content. Generic activity words are not enough to classify an event as appropriate for children or families.
-
-Production refreshes and uploads require `LIBRARY_LOOP_INGEST_TOKEN`. The token is read from the runtime or current Windows user environment and must never be written to the repository, command arguments, logs, or collector artifacts.
-
-The upload contract allows at most 200 events per source, 3,000 events per batch, and 1,500,000 UTF-8 bytes. Only source IDs from the reviewed collector manifest are accepted. Empty, failed, blocked, and stale source writes do not erase newer last-known-good events.
-
-## Scheduling
-
-Scheduling is external to the repository. The primary Windows task runs the overnight upload at 2:15 AM. The separate 4:00 AM fallback checks the current-night audit and task state first, and runs only when there is no accepted upload and no collector already running.
-
-[`scripts/run-overnight-collector.ps1`](scripts/run-overnight-collector.ps1) is the noninteractive task entry point used by `pnpm collect:overnight`. It writes ignored logs under `collector/runs/scheduled/`, keeps routine native stderr from aborting the wrapper, and performs the independent 60-day structured refresh even when the browser lane has source problems. `pnpm collect:browser` runs only the signed browser upload.
-
-## Deployment
-
-The site is built with `pnpm build`, packaged from that exact Git commit, and published with OpenAI Sites. [`.openai/hosting.json`](.openai/hosting.json) identifies the existing Sites project and D1 binding. Runtime secrets remain outside Git.
-
-No open-source license has been granted. All rights are reserved by the repository owner.
+I’m working toward scheduled weekend suggestions and optional alerts when we’re already near a good match, even if it’s more than 25 miles from home. For programs I choose in advance, I’d also like to check for calendar conflicts, register when the organizer permits it and add confirmed bookings to my calendar. These features are still in development.

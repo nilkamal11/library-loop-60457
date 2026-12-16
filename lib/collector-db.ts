@@ -28,6 +28,7 @@ import {
 type CollectorEnv = Cloudflare.Env & {
   DB?: D1Database;
   LIBRARY_LOOP_INGEST_TOKEN?: string;
+  LIBRARY_LOOP_DESKTOP_TOKEN?: string;
 };
 
 type EventRow = { event_json: string };
@@ -87,6 +88,14 @@ export async function collectorEnv() {
     ...bindings,
     LIBRARY_LOOP_INGEST_TOKEN: bindings.LIBRARY_LOOP_INGEST_TOKEN ?? processToken,
   } as CollectorEnv;
+}
+
+// Each installation can be revoked independently. Only explicit server secrets
+// qualify. Never accept an empty key or expose either value in a response.
+export async function collectorSecrets(): Promise<string[]> {
+  const env = await collectorEnv();
+  return [env.LIBRARY_LOOP_INGEST_TOKEN, env.LIBRARY_LOOP_DESKTOP_TOKEN]
+    .filter((v): v is string => typeof v === 'string' && v.length > 0);
 }
 
 export async function collectorDatabase() {

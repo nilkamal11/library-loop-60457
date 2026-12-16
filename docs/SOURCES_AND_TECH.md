@@ -1,6 +1,6 @@
 # Library Loop sources and technical reference
 
-This document mirrors the public [Sources & technology page](https://library-loop-60457.nilkamals463352.chatgpt.site/sources). The live page renders its complete 102-source directory from the same manifests used by the collectors, rather than maintaining a second handwritten list.
+The [directory of 102 sources](SOURCES.md) comes from the same two lists the collectors use. The web application renders these lists at `/sources`. The [offline example](../README.md) bundles the source report with the calendar.
 
 ## Source manifests
 
@@ -60,14 +60,14 @@ The public directory also links to Kidlist, Mommy Poppins, Macaroni KID, Chicago
 - Per-source audit samples retain up to 100 review items and 50 excluded examples.
 - Collector identities are `library-loop-browser-v1`, `LibraryLoopCollector/1.0` for the browser lane, and `LibraryLoop/1.0` for the structured lane.
 
-Secret values, production credentials, and internal deployment identifiers are deliberately not documented here.
+The [Windows runbook](../collector/RUNBOOK.md) covers separate collection and verification steps, retry behavior and where to find the report.
 
 ## Technology stack
 
 - Next 16.2.6, React 19.2.6, and TypeScript 5.9.3.
 - Vinext 1.0.0-beta.3 and Vite 8.0.13.
-- OpenAI Sites, Cloudflare Workers, and Cloudflare D1.
-- OpenAI Sites plugin 0.2.0, Cloudflare Vite plugin 1.37.1, and Wrangler 4.92.0.
+- Cloudflare Workers and Cloudflare D1.
+- Cloudflare Vite plugin 1.37.1, and Wrangler 4.92.0.
 - Vite React plugin 6.0.2, React Server Components plugin 0.5.26, and a custom responsive CSS layer processed through Tailwind/PostCSS 4.2.1.
 - Node.js 22.18 or newer, pnpm 11.19.0, JavaScript ES modules, and Playwright Core 1.62.1.
 - Windows Task Scheduler and PowerShell for the local overnight entry point.

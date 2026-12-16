@@ -1,0 +1,26 @@
+digraph Calendar {
+  graph [rankdir=TB, bgcolor="white", pad=0.025, nodesep=0.28, ranksep=0.245, splines=ortho, outputorder=edgesfirst]
+  node [shape=box, style=filled, fontname="Calibri", fontsize=11, width=3.2, height=0.71, margin="0.05,0.04", color="#94BDB7", fillcolor="#EAF6F3", fontcolor="#143B42", penwidth=0.8]
+  edge [color="#36766E", penwidth=1.25, arrowsize=0.69, arrowhead=vee]
+  {rank=same
+    pages [group=left, label=<<FONT COLOR="#056254" POINT-SIZE="12"><B>Extract from 17 library websites</B></FONT><BR/>Playwright reads public event pages<BR/>on my computer.>]
+    feeds [group=right, label=<<FONT COLOR="#056254" POINT-SIZE="12"><B>Extract from 85 feeds</B></FONT><BR/>Hosted TypeScript adapters read<BR/>JSON, iCalendar and RSS.>]
+  }
+  transform [width=5.18, height=0.62, label=<<FONT COLOR="#056254" POINT-SIZE="12"><B>Transform each listing into a session</B></FONT><BR/>Standardize Chicago time, venue, ages and source details.>]
+  load [width=5.18,height=0.62,color="#153D54",fillcolor="#153D54",fontcolor="white",label=<<FONT POINT-SIZE="12"><B>Load into Cloudflare D1</B></FONT><BR/>Save event rows and the outcome of each source check.>]
+  {rank=same
+    merge [group=left, color="#ABC1CF",fillcolor="#EFF5F9",label=<<FONT COLOR="#153D54" POINT-SIZE="12"><B>Calendar API</B></FONT><BR/>Merge both sets, check dates and ages,<BR/>and remove duplicate sessions.>]
+    flag [group=right, color="#D3B37A",fillcolor="#FFF6E6",fontcolor="#5F4018",label=<<FONT COLOR="#734816" POINT-SIZE="12"><B>Coverage checks</B></FONT><BR/>Flag failed sources, incomplete results<BR/>and stale data for review.>]
+  }
+  {rank=same
+    view [group=left, color="#ABC1CF",fillcolor="#EFF5F9",label=<<FONT COLOR="#153D54" POINT-SIZE="12"><B>Family calendar</B></FONT><BR/>We filter by date, distance and interest,<BR/>then follow the organizer’s link.>]
+    fix [group=right, color="#D3B37A",fillcolor="#FFF6E6",fontcolor="#5F4018",label=<<FONT COLOR="#734816" POINT-SIZE="12"><B>My follow-up</B></FONT><BR/>I check the logs against the original page,<BR/>fix the parser if needed and retest.>]
+  }
+  pages -> transform
+  feeds -> transform
+  transform -> load
+  load -> merge
+  merge -> view
+  load -> flag [color="#A36920",style=dashed]
+  flag -> fix [color="#A36920",style=dashed]
+}

@@ -1,0 +1,18 @@
+source_id,outcome,accepted,reason
+justice-public-library,empty,0,
+bedford-park-public-library,empty,0,
+hodgkins-public-library,empty,0,
+summit-public-library,empty,0,
+palos-park-public-library,empty,0,
+hometown-public-library,empty,0,
+lyons-public-library,empty,0,
+crestwood-public-library,blocked,0,robots.txt disallows this path
+la-grange-park-public-library,empty,0,
+william-leonard-public-library,empty,0,
+forest-park-public-library,success,1,
+bellwood-public-library,success,8,
+maywood-public-library,empty,0,
+markham-public-library,empty,0,
+melrose-park-public-library,empty,0,
+berkeley-public-library,empty,0,
+harvey-public-library,blocked,0,CAPTCHA or anti-bot challenge detected

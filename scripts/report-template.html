@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Library Loop | Source report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f9f9;color:#163748;font:16px/1.45 'Segoe UI',Arial,sans-serif}main{max-width:1160px;margin:auto;padding:30px 36px 60px}header,.cap,nav,.controls,.metrics{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header,.cap{justify-content:space-between}header{border-bottom:1px solid #cedddd;padding-bottom:14px}header strong{color:#056254;font-size:15px;letter-spacing:.08em}a{color:#00675a;text-underline-offset:3px}nav{font-size:15px}h1,h2{font:normal 2.4rem/1.18 Georgia,serif;letter-spacing:-.016em;margin:28px 0 10px}h2{font-size:1.68rem;margin:0}p{margin:8px 0 14px;max-width:90ch}.metrics{gap:0;margin:22px 0 20px;border-radius:10px;background:#153d54;color:white;padding:20px 0;align-items:stretch}.metrics div{flex:1;padding:0 24px;border-right:1px solid #456b7f;font-size:15px;color:#e2f2f8}.metrics div:last-child{border:0}.metrics b{display:block;font-size:1.85rem;line-height:1.18;color:white;font-variant-numeric:tabular-nums}.note{border-left:4px solid #c3822e;padding:14px 20px;background:#fff6e6;color:#543811;margin:16px 0 28px}.note p{margin:4px 0;max-width:none}.cap{margin:24px 0 14px}.controls{gap:12px;align-items:flex-end}label{flex:1;font-size:14px;font-weight:600}label:first-child{flex:1.4}input,button,select{font:400 16px 'Segoe UI',sans-serif;padding:8px 10px;border:1px solid #9eb4bb;border-radius:5px;background:white;color:inherit;min-height:41px}input,select{display:block;width:100%;margin-top:4px}button{background:#066458;color:white;cursor:pointer;border-color:#066458}button:hover{background:#0d483f}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #db8e1e;outline-offset:3px}.sub{color:#496170;font-size:15px;margin:14px 0 18px;max-width:none}.scroll{overflow:auto;border:1px solid #cfdddd;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:15px;background:white;text-align:left;min-width:820px}td,th{padding:11px 13px;border-bottom:1px solid #dce5e5}th{background:#e1eeed;color:#15483f;font-weight:600}td:first-child{width:30%;font-weight:600}td:first-child small{display:block;font-size:.88rem;color:#5a707b;font-weight:400}td:nth-child(n+4),th:nth-child(n+4){font-variant-numeric:tabular-nums;text-align:right}tr:hover{background:#f3faf8}.flag{color:#914a06;font-weight:600}.ok{color:#056254}.minor{font-size:14px}#empty{padding:16px}#shown{color:#446070}#findings{background:white;padding:15px 20px;border-left:4px solid #076257;margin-bottom:28px}#findings p{max-width:none;margin:4px 0}
+@media(max-width:740px){main{padding:20px 16px}nav{gap:12px}h1{font-size:2rem}.metrics{padding:8px 0}.metrics div{flex:1 1 33%;padding:12px;border:none;font-size:14px}.metrics b{font-size:1.45rem}.controls label,.controls label:first-child{flex:1 1 44%;min-width:136px}.cap{gap:4px}}
+@media print{main{padding:0}body{background:white}header nav,.controls{display:none}.scroll{overflow:visible;border:none}table{min-width:0;font-size:9pt}td,th{padding:5px}tr{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body><main>
+<header><strong>LIBRARY LOOP</strong><nav><a href="https://github.com/nilkamal11/library-loop-60457/blob/main/docs/SOURCES.md" target="_blank" rel="noopener">Source directory</a><a href="https://github.com/nilkamal11/library-loop-60457" target="_blank" rel="noopener">Project on GitHub</a></nav></header>
+<h1>Which calendars need a closer look?</h1>
+<p>I check the saved listings against the source directory after each refresh. This report helps me spot a calendar that stopped responding or lost events that should still be visible.</p>
+<div id="metrics" class="metrics"></div>
+<div id="findings"></div>
+<div class="cap"><h2>All event sources</h2><span id="shown" role="status"></span></div>
+<div class="controls">
+<label>Find a source<input type="search" placeholder="Library, town or program" id="query"></label>
+<label>Source type<select id="type"><option value="">All types</option></select></label>
+<label>Collection<select id="method"><option value="">All methods</option><option value="Feed">Feed</option><option value="Browser">Browser</option></select></label>
+<label>Review<select id="review"><option value="">All results</option><option value="changed">Changed status</option><option value="failed">Unavailable</option><option value="retained">Partial or retained</option><option value="drop">Volume drop</option><option value="clear">Responded</option></select></label>
+<button id="reset">Reset</button></div>
+<p class="sub" id="guide"></p>
+<div class="scroll"><table><thead><tr><th>Source</th><th>Method</th><th>Latest check</th><th>Previous<br>overlap</th><th>Current<br>overlap</th><th>Saved<br>60 days</th></tr></thead><tbody id="list"></tbody></table><div id="empty" hidden>No sources match. Try removing a filter.</div></div>
+<p class="sub">Source names open the original feed or event page. Some feeds return raw data or require parameters. The source directory describes each connection.</p>
+<noscript>Open in a browser with JavaScript enabled to filter the saved report.</noscript>
+</main><script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id);
+const num=n=>n==null?'—':n.toLocaleString('en-US');
+const add=(at,tag,t,cls)=>{const node=document.createElement(tag);node.textContent=t;if(cls)node.className=cls;at.append(node);return node};
+for(const [n,t] of [[data.rows.length,'Sources checked'],[data.responded,'Responded'],[data.empty,'No matches'],[data.failed,'Unavailable'],[data.total,'Saved listings']]){
+ const d=add(el('metrics'),'div','');add(d,'b',num(n));add(d,'span',t);
+}
+const kinds=[...new Set(data.rows.map(s=>s.kind))].sort();
+for(const k of kinds)el('type').add(new Option(k+' ('+data.rows.filter(r=>r.kind===k).length+')',k));
+const alerts=data.rows.filter(r=>r.change==='New failure'), recovered=data.rows.filter(r=>r.change==='Recovered'), drops=data.rows.filter(r=>r.drop);
+const flagged=data.rows.filter(r=>r.retained);
+add(el('findings'),'strong',data.compared?'Changes since the previous check':'First saved check');
+if(data.compared&&!alerts.length&&!recovered.length&&!drops.length)add(el('findings'),'p','No source changed availability or crossed the volume threshold.');
+for(const [rows,label] of [[alerts,'Newly unavailable'],[recovered,'Responding again'],[drops,'Fewer listings']]){
+ if(rows.length)add(el('findings'),'p',label+' · '+rows.map(s=>s.name).join(' · '));
+}
+add(el('findings'),'p',num(data.empty)+' sources responded without a match. '+num(flagged.length)+' sources have partial or retained data. An unavailable source may still contribute previously saved listings.','minor');
+el('guide').textContent=(data.commonDays?'The two overlap columns compare the same '+data.commonDays+' days in both collections. I flag a drop of at least half when a source previously had five or more listings.':'There is no shared period to compare yet.')+' The last column covers the full current window.';
+const rank=r=>r.change?0:r.drop?1:r.retained?2:r.failed?3:4;
+data.rows.sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name));
+function update(){
+ const mode=el('review').value,key=el('query').value.trim().toLowerCase();
+ const out=data.rows.filter(s=>s.name.toLowerCase().includes(key)&&(!el('type').value||el('type').value===s.kind)&&(!el('method').value||el('method').value===s.method)&&(!mode||({changed:s.change,failed:s.failed,retained:s.retained,clear:!s.failed,drop:s.drop})[mode]));
+ el('list').replaceChildren();el('shown').textContent=out.length+' of '+data.rows.length+' sources';el('empty').hidden=!!out.length;
+ for(const r of out){
+  const tr=add(el('list'),'tr',''),td=add(tr,'td','');
+  const a=add(td,'a',r.name); if(/^https:\/\//.test(r.url)){a.href=r.url;a.target='_blank';a.rel='noopener noreferrer'}
+  add(td,'small',r.kind);add(tr,'td',r.method);
+  const status=add(tr,'td',r.change || (r.failed?'Unavailable':'Responded'),r.failed?'flag':'ok');
+  if(r.retained)add(status,'div','Partial or retained','minor');
+  if(r.drop)add(status,'div','Volume drop','flag');
+  for(const n of [r.then,r.now,r.saved])add(tr,'td',num(n));
+ }
+}
+for(const k of ['query','method','review','type'])el(k).addEventListener('input',update);
+el('reset').onclick=()=>{for(const k of ['query','method','review','type'])el(k).value='';update()};update();
+</script></body></html>

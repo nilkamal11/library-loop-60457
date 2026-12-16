@@ -14,7 +14,7 @@ The collector uses conservative JSON-LD and semantic DOM extraction. It does not
 
 ## Prerequisites
 
-Run commands from the `dashboard` directory.
+Run commands from the repository root.
 
 1. Node.js 22.18 or newer.
 2. Install the project dependencies with `pnpm install`; `playwright-core` is included. To use an existing external Playwright Core package instead, set `LIBRARY_LOOP_PLAYWRIGHT_PATH` or pass `--playwright-path` with its package directory. Do not hardcode a machine-specific cache path into source or a schedule.
@@ -66,9 +66,7 @@ Do not weaken a block just to increase event counts. Add a reviewed, source-spec
 
 ## Upload contract
 
-The default endpoint is:
-
-`https://library-loop-60457.nilkamals463352.chatgpt.site/api/collector/ingest`
+Set `LIBRARY_LOOP_ORIGIN` to your deployment’s HTTPS origin. The uploader posts to `/api/collector/ingest` on that host. No remote installation is selected by default.
 
 The raw JSON body is exactly:
 
@@ -161,6 +159,16 @@ Check syntax without launching a browser:
 Get-ChildItem collector -Recurse -Filter *.mjs | ForEach-Object { node --check $_.FullName }
 ```
 
-Scheduling is intentionally external to the repository. The production installation may schedule the reviewed `--upload` command after the token, endpoint, browser dependency, power settings, and first source runs are verified; cloning this repository never creates or modifies a scheduled task.
+## Scheduled updates on Windows
 
-On Windows, `scripts/run-overnight-collector.ps1` is the supported noninteractive entry point. It uses the system Node/Corepack installation and writes ignored logs under `collector/runs/scheduled/`. Running the script alone does not register a scheduled task or change power settings.
+Configure the same Windows user account for both tasks. Set `LIBRARY_LOOP_ORIGIN` to the deployment’s HTTPS origin and `LIBRARY_LOOP_INGEST_TOKEN` to the matching secret outside the repository. The server also accepts an independently configured `LIBRARY_LOOP_DESKTOP_TOKEN` so a desktop credential can be rotated separately.
+
+Use Windows Task Scheduler to launch `powershell.exe` at 2:15 a.m. and 4:00 a.m. Central, with the same arguments for each task. Choose the signed-in account and allow a missed start to run later. Replace the file path with the path to your clone.
+
+```powershell
+-NoProfile -NonInteractive -File "C:\path\to\library-loop-60457\scripts\run-overnight-collector.ps1" -Retry
+```
+
+A mutex prevents overlapping runs. The primary task submits the browser batch and independently requests a fresh 60-day feed snapshot. After both steps finish, the report checks the calendar returned to visitors. The retry skips completed stages. If only the report needs attention, it runs without another collection.
+
+Open `collector/runs/scheduled/source-report.html` to inspect the latest verified results. Compare a flagged source against the organizer’s page before changing its parser. The daily log, per-source counts, task markers and upload receipts stay in the ignored `collector/runs/` directory.

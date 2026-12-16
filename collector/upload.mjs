@@ -35,6 +35,7 @@ export function createIngestSignature(secret, timestamp, rawBody) {
 }
 
 function validateEndpoint(value) {
+  if (!value) throw new Error('Set LIBRARY_LOOP_ORIGIN or LIBRARY_LOOP_INGEST_URL before uploading.');
   const url = new URL(value);
   const loopback = ['localhost', '127.0.0.1', '::1'].includes(url.hostname);
   if (url.protocol !== 'https:' && !(loopback && url.protocol === 'http:')) {
