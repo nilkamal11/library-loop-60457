@@ -1,24 +1,28 @@
 # Library Loop
 
-I built Library Loop so my daughter and I could find something fun to do on a free afternoon. In Chicago’s southwest suburbs, the library in the next town can be closer than the other end of our own neighborhood. I wanted to see what was happening nearby without checking a dozen different calendars. Now I share one link with friends in the neighborhood when we make plans.
+**[Open the family calendar](https://nilkamal11.github.io/library-loop-60457/)** · [Read the case study](docs/CASE_STUDY.md) · [PDF](docs/Library_Loop.pdf) · [R script](workflow/check_calendar.R)
 
-**[Open the calendar](https://nilkamal11.github.io/library-loop-60457/)** · [Check source coverage](https://nilkamal11.github.io/library-loop-60457/#sources) · [Recreate the case study search](https://nilkamal11.github.io/library-loop-60457/example/)
+I kept checking the same few library websites whenever my daughter and I had a free afternoon. We live in the southwest suburbs of Chicago, where the closest program might be in the next town. I wanted to know what we could do together within a short drive, including things I wouldn’t think to search for.
 
-Search by date, distance, activity or organizer. Open an event to see the time, address and registration link. No sign-in or download is needed.
+I built one calendar for our family and shared it with friends in the neighborhood. Pick a day or choose **This weekend**, set a distance, and click a title for the address and signup link.
 
-[Read the case study](docs/CASE_STUDY.md) · [View the five-page PDF](docs/Library_Loop.pdf) · [Browse all 102 sources](docs/SOURCES.md) · [Review the R analysis](workflow/check_calendar.R)
+## Five choices within five miles
 
-[![Two calendar results showing a library play session and a snow globe workshop, including time, distance and registration information](docs/event-sample.png)](https://nilkamal11.github.io/library-loop-60457/example/)
+Here’s one day from the [saved calendar](https://nilkamal11.github.io/library-loop-60457/example/?outing=family). In the morning we could go to Sensory Playtime at Chicago Ridge Public Library or make snow globes at Little Red Schoolhouse Nature Center. The snow globe workshop required registration. That’s worth knowing before getting everyone in the car.
 
-## Try the search we used
+| Time | Miles | Activity |
+|---|---:|---|
+| 10 am | 3.0 | Sensory Playtime |
+| 11 am | 2.8 | Snow Globes |
+| 3 pm | 1.5 | Drop-In Crafternoons |
+| 5 pm | 3.0 | Make and Take: Decorate a Party Hat |
+| 6 pm | 3.0 | Youth BINGO |
 
-The [main calendar](https://nilkamal11.github.io/library-loop-60457/) refreshes after the overnight collection. Check the organizer’s page for last-minute changes. I also kept the [60-day example](https://nilkamal11.github.io/library-loop-60457/example/) behind the case study so you can repeat the search even as the calendar changes.
+The library listed Sensory Playtime itself. I found Snow Globes through KiddoChicago, which pointed to the Forest Preserve District of Cook County. I keep the source and organizer separate so the link takes us to the people running the event.
 
-In the [saved example](https://nilkamal11.github.io/library-loop-60457/example/), choose **Within 5 miles** and select the 16th day of the window. Five options remain, including the two above. One came directly from Chicago Ridge Public Library. The other came through KiddoChicago, which pointed us to the Forest Preserve District of Cook County. I keep the source and the organizer separate so we know where to register.
+## What happens overnight
 
-Open the [example’s source report](https://nilkamal11.github.io/library-loop-60457/example/#sources) and filter by **Changed status**. Two sources stopped responding while their saved listings stayed visible. Counting events alone would have missed both failures.
-
-## How the calendar works
+One check matters more to me than the total number of events. Did the sites I rely on actually respond? In the [saved source report](https://nilkamal11.github.io/library-loop-60457/example/#sources), set **Review** to **Changed status**. Two calendars stopped responding even though previously collected events were still on the list.
 
 My nightly workflow checks **85 structured feeds** and **17 public library websites**. Together they cover 70 library sources, 16 park districts, 13 recreation and arts calendars, two nature and forest preserve sources and one family guide. The [full directory](docs/SOURCES.md) lists the collection method, result and saved count for each source.
 
@@ -32,7 +36,7 @@ My nightly workflow checks **85 structured feeds** and **17 public library websi
 | Display | Merge the saved results, remove duplicates and filter by date, interest and distance. | [Calendar assembly](lib/calendar-merge.ts) · [React calendar](app/calendar-explorer.tsx) |
 | Verify | Compare only days shared by consecutive windows. Flag changes in availability and large drops in matching listings. | [Nightly checks](scripts/audit-calendar.mjs) · [R verification](workflow/check_calendar.R) |
 
-The 2:15 a.m. Central task runs the collectors. A separate 4:00 a.m. task retries unfinished work. If only the report failed, it can rebuild the report without collecting the events again. The [runbook](collector/RUNBOOK.md) describes the schedule, installation and recovery steps.
+The collectors run at 2:15 a.m. Central. At 4:00 a.m. a second task retries unfinished work. If only the report failed, it can rebuild the report without collecting the events again. GitHub Pages publishes a checked copy of the latest schedule each morning. If validation fails, the last working calendar stays online. The [runbook](collector/RUNBOOK.md) describes the schedule, installation and recovery steps.
 
 ## Reproduce the results in R
 

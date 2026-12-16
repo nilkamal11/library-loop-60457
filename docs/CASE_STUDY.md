@@ -6,21 +6,25 @@ _A personal project for my family and friends in the neighborhood_
 
 ## Why I built it
 
-I built Library Loop so my child and I could pick a free afternoon and find something fun to try together. I wanted one place to browse educational activities close to home, especially the ones we’d never think to search for by name.
+Whenever my daughter and I had a free afternoon, I’d check the same few library websites. What were we missing a couple of miles away? In Chicago’s southwest suburbs, a library in the next town can be closer than our own.
 
-In Chicago’s southwest suburbs, a library in the next town can be just as close as our own. Each library, park district and nature center keeps its own schedule. I kept checking the same few websites and wondered what we were missing a few miles away.
+I wanted to find things we’d enjoy doing together, especially activities I wouldn’t think to search for by name. I put the local calendars in one place and now share the link with friends in the neighborhood.
 
-I brought those calendars together and set up a nightly check so the listings would be ready when we had time to look. I also share the link with friends in my neighborhood. When we’re making plans together, we can all see the same options.
+## Five options within five miles
 
-## How we use it
+On one day we could have gone to Sensory Playtime at Chicago Ridge Public Library or made snow globes at Little Red Schoolhouse Nature Center. The second outing required registration. That little bit of information can change our plans.
 
-Sometimes we’re looking for something that fits between two commitments. Other times we’re planning for a school break. We can pick a date, look 7, 30 or 60 days ahead, and search within 5, 10 or 15 miles of ZIP 60457. I sort events by time, with the closer option first when two start together.
+| Time | Miles | Activity |
+|---|---:|---|
+| 10 am | 3.0 | Sensory Playtime |
+| 11 am | 2.8 | Snow Globes |
+| 3 pm | 1.5 | Drop-In Crafternoons |
+| 5 pm | 3.0 | Make and Take: Decorate a Party Hat |
+| 6 pm | 3.0 | Youth BINGO |
 
-I include programs for families and activities open to children in the 7 to 16 age range. A separate switch brings in teen-only events. We can browse by interest without having to know which organization is hosting an activity.
+> [Open this day in the calendar](https://nilkamal11.github.io/library-loop-60457/example/?outing=family) to see the five listings and their original sources.
 
-![Two event cards from Library Loop](event-sample.png)
-
-> Two of the five options we found within five miles on the same day. We can compare start times, distances and signup requirements at a glance.
+We can look 7, 30 or 60 days ahead, or just check the weekend. The distances are estimates from ZIP 60457. I include family programs and activities open to children ages 7 to 16. Teen-only listings have a separate switch.
 
 I display “No signup listed” and “Drop-in” separately. The first means I couldn’t confirm the requirement. The second means the organizer says we can walk in. I keep the original link on each listing so we can double-check before heading out.
 

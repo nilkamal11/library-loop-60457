@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { addDays, chicagoTodayKey, formatDuration, formatEventDateTime, formatEventTime, makeDateStrip, type LiveEvent, type SourceKind } from '@/lib/live-event';
 import { CALENDAR_HORIZON_DAYS, CALENDAR_RANGE_OPTIONS } from '@/lib/calendar-config';
 import type { CalendarPayload } from '@/lib/calendar-read-model';
@@ -8,13 +8,16 @@ import SiteHeader from '@/app/site-header';
 
 const PAGE_SIZE = 24;
 const SOURCE_KINDS: SourceKind[] = ['Library', 'Park district', 'Recreation', 'Forest preserve', 'Family guide'];
-const SOURCE_KIND_LABELS: Record<SourceKind, { badge: string; filter: string; className: string }> = {
-  Library: { badge: 'Library', filter: 'Libraries', className: 'library' },
-  'Park district': { badge: 'Park district', filter: 'Park districts', className: 'park' },
-  Recreation: { badge: 'Recreation', filter: 'Recreation', className: 'recreation' },
-  'Forest preserve': { badge: 'Nature', filter: 'Nature & preserves', className: 'nature' },
-  'Family guide': { badge: 'Family guide', filter: 'Family guides', className: 'guide' },
+const sourceLabels = {
+  Library: 'Libraries', 'Park district': 'Park districts', Recreation: 'Recreation',
+  'Forest preserve': 'Nature & preserves', 'Family guide': 'Family guides',
 };
+
+function Arrow({ back = false }: { back?: boolean }) {
+  return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d={back ? 'M12 4L6 10l6 6' : 'M8 4l6 6-6 6'}/>
+  </svg>;
+}
 
 function formatSavedAt(value: string) {
   if (!value) return 'unknown';
@@ -22,12 +25,6 @@ function formatSavedAt(value: string) {
     month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
     timeZone: 'America/Chicago', timeZoneName: 'short',
   }).format(new Date(value));
-}
-
-function formatShortDate(key: string) {
-  return new Intl.DateTimeFormat('en-US', {
-    weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
-  }).format(new Date(`${key}T12:00:00Z`));
 }
 
 function formatMonth(key: string) {
@@ -43,34 +40,31 @@ function searchable(event: LiveEvent) {
 export default function CalendarExplorer({ initialData, mode = 'server' }: { initialData: CalendarPayload; mode?: 'server' | 'example' | 'published' }) {
   const standalone = mode !== 'server';
   const example = mode === 'example';
+  const familyExample = mode === 'example' && typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('outing') === 'family';
   const [data, setData] = useState(initialData);
   const [query, setQuery] = useState('');
-  const [date, setDate] = useState('all');
+  const [date, setDate] = useState(familyExample ? addDays(initialData.requestedWindow.start, 15) : 'all');
   const [month, setMonth] = useState('all');
   const [rangeDays, setRangeDays] = useState(Math.min(CALENDAR_HORIZON_DAYS, data.requestedWindow.days));
-  const [radius, setRadius] = useState('15');
+  const [radius, setRadius] = useState(familyExample ? '5' : '15');
   const [category, setCategory] = useState('all');
   const [sourceKind, setSourceKind] = useState<SourceKind | 'all'>('all');
   const [showTeens, setShowTeens] = useState(false);
   const [limit, setLimit] = useState(PAGE_SIZE);
-  const [selected, setSelected] = useState<LiveEvent | null>(null);
+  const [calendarMonth, setCalendarMonth] = useState(familyExample ? date.slice(0, 7) : '');
+  const [weekend, setWeekend] = useState(false);
+  const [panel, setPanel] = useState<'dates' | 'filters' | null>(null);
+  const [expanded, setExpanded] = useState('');
   const [refreshing, setRefreshing] = useState(false);
   const [retryError, setRetryError] = useState('');
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const dialogRef = useRef<HTMLElement>(null);
-  const openerRef = useRef<HTMLButtonElement | null>(null);
-
-  const dates = useMemo(() => makeDateStrip(data.requestedWindow.start, rangeDays), [data.requestedWindow.start, rangeDays]);
+  const dates = useMemo(() => makeDateStrip(data.requestedWindow.start, data.requestedWindow.days), [data.requestedWindow]);
   const months = useMemo(() => [...new Set(dates.map((item) => item.key.slice(0, 7)))], [dates]);
   const visibleEndExclusive = useMemo(() => addDays(data.requestedWindow.start, rangeDays), [data.requestedWindow.start, rangeDays]);
   const categories = useMemo(() => [...new Set([
     ...data.events.map((event) => event.category),
     ...(category === 'all' ? [] : [category]),
   ])].sort(), [category, data.events]);
-  const availableDateKeys = useMemo(() => new Set(data.events
-    .filter((event) => event.dateKey >= data.requestedWindow.start && event.dateKey < visibleEndExclusive)
-    .map((event) => event.dateKey)), [data.events, data.requestedWindow.start, visibleEndExclusive]);
-
   const filteredByOtherFilters = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return data.events.filter((event) =>
@@ -103,72 +97,36 @@ export default function CalendarExplorer({ initialData, mode = 'server' }: { ini
 
   const countsByDate = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const event of filteredWithoutDate) counts.set(event.dateKey, (counts.get(event.dateKey) ?? 0) + 1);
+    for (const event of filteredAcrossHorizon) counts.set(event.dateKey, (counts.get(event.dateKey) ?? 0) + 1);
     return counts;
-  }, [filteredWithoutDate]);
+  }, [filteredAcrossHorizon]);
 
   const countsByMonth = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const event of filteredWithoutDate) {
+    for (const event of filteredAcrossHorizon) {
       const key = event.dateKey.slice(0, 7);
       counts.set(key, (counts.get(key) ?? 0) + 1);
     }
     return counts;
-  }, [filteredWithoutDate]);
+  }, [filteredAcrossHorizon]);
 
+  const first = data.requestedWindow.start;
+  const weekday = new Date(first + 'T12:00:00Z').getUTCDay();
+  const saturday = addDays(first, weekday === 0 ? -1 : 6 - weekday);
+  const sunday = addDays(saturday, 1);
   const filteredEvents = useMemo(() =>
     filteredWithoutDate.filter((event) =>
-      (month === 'all' || event.dateKey.startsWith(month))
+      (!weekend || (event.dateKey >= saturday && event.dateKey <= sunday))
+      && (month === 'all' || event.dateKey.startsWith(month))
       && (date === 'all' || event.dateKey === date)),
-  [date, filteredWithoutDate, month]);
-
-  const visibleFutureCoverage = useMemo(() => {
-    const futureStart = addDays(data.requestedWindow.start, 30);
-    const laterEvents = filteredAcrossHorizon.filter((event) => event.dateKey >= futureStart);
-    return {
-      latestEventDate: filteredAcrossHorizon.reduce((latest, event) => event.dateKey > latest ? event.dateKey : latest, ''),
-      eventCount: laterEvents.length,
-      sourceCount: new Set(laterEvents.map((event) => event.source)).size,
-    };
-  }, [data.requestedWindow.start, filteredAcrossHorizon]);
-
-  useEffect(() => {
-    if (!selected) return;
-    closeRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setSelected(null);
-        window.setTimeout(() => openerRef.current?.focus(), 0);
-      }
-      if (event.key !== 'Tab' || !dialogRef.current) return;
-      const focusable = [...dialogRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')];
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [selected]);
-
-  const closeDialog = () => {
-    setSelected(null);
-    window.setTimeout(() => openerRef.current?.focus(), 0);
-  };
-
-  const openDialog = (event: LiveEvent, trigger: HTMLButtonElement) => {
-    openerRef.current = trigger;
-    setSelected(event);
-  };
+  [date, filteredWithoutDate, month, weekend, saturday, sunday]);
 
   const clearFilters = () => {
     setQuery('');
+    setWeekend(false);
+    setCalendarMonth('');
+    setExpanded('');
+    setPanel(null);
     setDate('all');
     setMonth('all');
     setRangeDays(CALENDAR_HORIZON_DAYS);
@@ -193,6 +151,8 @@ export default function CalendarExplorer({ initialData, mode = 'server' }: { ini
       if (!response.ok) throw new Error('Calendar request failed');
       setData(await response.json() as CalendarPayload);
       if (retryStart !== data.requestedWindow.start) {
+        setCalendarMonth('');
+        setWeekend(false);
         setDate('all');
         setMonth('all');
         setLimit(PAGE_SIZE);
@@ -205,103 +165,169 @@ export default function CalendarExplorer({ initialData, mode = 'server' }: { ini
     }
   };
 
-  const healthLabel = data.health === 'current' ? 'Current saved calendar'
-    : data.health === 'partial' ? 'Partial saved coverage'
-      : data.health === 'stale' ? 'Using last good calendar'
-        : data.health === 'overnight-only' ? 'Overnight data only'
-          : 'Calendar unavailable';
 
-  const rangeEnd = addDays(data.requestedWindow.start, rangeDays - 1);
-  const eventDates = dates.filter((item) => availableDateKeys.has(item.key) || item.key === date);
-  const resultHeading = date !== 'all'
-    ? formatShortDate(date)
-    : month !== 'all'
-      ? formatMonth(month)
-      : `${formatShortDate(data.requestedWindow.start)}–${formatShortDate(rangeEnd)}`;
-  const futureCoverageMessage = visibleFutureCoverage.latestEventDate
-    ? visibleFutureCoverage.eventCount > 0
-      ? `Across the full 60-day calendar, ${visibleFutureCoverage.eventCount} events matching the other filters are saved 30–60 days ahead from ${visibleFutureCoverage.sourceCount} sources. Listings reach ${formatShortDate(visibleFutureCoverage.latestEventDate)}.`
-      : `No events matching the other filters are currently saved 30–60 days ahead. Saved matching listings reach ${formatShortDate(visibleFutureCoverage.latestEventDate)}; the calendar checks again every day.`
-    : 'No matching future listings are currently saved; the calendar checks every configured source again each day.';
-
+  const selectedMonth = months.includes(calendarMonth) ? calendarMonth : months[0] ?? first.slice(0, 7);
+  const monthIndex = months.indexOf(selectedMonth);
+  const offset = new Date(selectedMonth + '-01T12:00:00Z').getUTCDay();
+  const daysInMonth = new Date(Date.UTC(Number(selectedMonth.slice(0, 4)), Number(selectedMonth.slice(5)), 0)).getUTCDate();
+  const dateInfo = new Map(dates.map(d => [d.key, d]));
+  const visible = filteredEvents.slice(0, limit);
+  const count = filteredEvents.length;
+  const grouped = new Map<string, typeof visible>();
+  for (const item of visible) {
+    if (!grouped.has(item.dateKey)) grouped.set(item.dateKey, []);
+    grouped.get(item.dateKey)!.push(item);
+  }
+  const filterCount = Number(radius !== '15') + Number(category !== 'all') + Number(sourceKind !== 'all') + Number(showTeens);
+  const activeDay = date !== 'all' ? dateInfo.get(date)?.shortLabel : month !== 'all' ? formatMonth(month) : null;
+  const pickDate = (day = 'all', newMonth = 'all', thisWeekend = false) => {
+    setRangeDays(data.requestedWindow.days);
+    setDate(day);
+    setMonth(newMonth);
+    setWeekend(thisWeekend);
+    setExpanded('');
+    setLimit(PAGE_SIZE);
+    setPanel(null);
+  };
+  function pickRange(days: number) {
+    pickDate();
+    setRangeDays(days);
+    setCalendarMonth('');
+  }
+  const hasSelection = date !== 'all' || month !== 'all' || weekend;
+  const daily = data.requestedWindow.days;
+  const from = dateInfo.get(first)?.shortLabel;
+  const to = dateInfo.get(addDays(first, rangeDays - 1))?.shortLabel;
+  const dateLabel = activeDay || (weekend ? 'This weekend' : from + ' – ' + to);
   return (
     <>
-      <SiteHeader active="events" radius={radius} example={standalone} />
-      <main id="main-content">
-      <section className="intro" aria-labelledby="page-title">
-        <div>
-          <p className="kicker">Plan up to two months ahead</p>
-          <h1 id="page-title">Find a good outing.</h1>
-          <p>Library, park, recreation, and nature events for kids and families near 60457.</p>
+      <SiteHeader active="events" example={standalone} />
+      <main id="main-content" className="calendar">
+        <h1 className="sr">Family events near 60457</h1>
+        <div className="mobile-panel">
+          <button type="button" onClick={() => setPanel(panel === 'dates' ? null : 'dates')} aria-expanded={panel === 'dates'} aria-controls="dates">
+            <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>
+            {dateLabel}
+          </button>
+          <button type="button" onClick={() => setPanel(panel === 'filters' ? null : 'filters')} aria-expanded={panel === 'filters'} aria-controls="filters">
+            <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+            Filters{filterCount > 0 && ' (' + filterCount + ')'}
+          </button>
         </div>
-        <div className="range-total"><strong>{filteredEvents.length}</strong><span>matching events</span></div>
-      </section>
-
-      <section className={`health-banner ${data.health}`} aria-live="polite">
-        <div><strong>{example ? 'Saved example' : mode === 'published' ? 'Latest saved events' : healthLabel}</strong><span>{data.message}{mode === 'published' && <> <a href="./example/">View the case study example</a></>}</span></div>
-        <p>Saved {formatSavedAt(data.updatedAt)} · {data.sourceStatus.connected}/{data.sourceStatus.attempted} responding · {data.sourceStatus.empty} with no matching events{data.sourceStatus.retained ? ` · ${data.sourceStatus.retained} retained or partial` : ''}{data.sourceStatus.failed ? ` · ${data.sourceStatus.failed} unavailable` : ''}{data.structuredSnapshot ? ` · collection window ${formatShortDate(data.structuredSnapshot.start)}–${formatShortDate(data.structuredSnapshot.end)}` : ''}</p>
-        {!standalone && (data.health !== 'current' || retryError) && <button type="button" onClick={retry} disabled={refreshing}>{refreshing ? 'Checking…' : 'Retry saved feed'}</button>}
-        {retryError && <small>{retryError}</small>}
-      </section>
-
-      <section className="filters" aria-label="Filter events">
-        <label className="search-field"><span>Search events</span><input value={query} onChange={(event) => { setQuery(event.target.value); setLimit(PAGE_SIZE); }} placeholder="Try LEGO, art, Oak Lawn…" /></label>
-        <label><span>Distance</span><select value={radius} onChange={(event) => { setRadius(event.target.value); setLimit(PAGE_SIZE); }}><option value="5">Within 5 miles</option><option value="10">Within 10 miles</option><option value="15">Within 15 miles</option></select></label>
-        <label><span>Activity</span><select value={category} onChange={(event) => { setCategory(event.target.value); setLimit(PAGE_SIZE); }}><option value="all">All activities</option>{categories.map((item) => <option value={item} key={item}>{item}</option>)}</select></label>
-        <label className="organizer-filter"><span>Organizer</span><select value={sourceKind} onChange={(event) => { setSourceKind(event.target.value as SourceKind | 'all'); setLimit(PAGE_SIZE); }}><option value="all">All organizers ({filteredByOtherFilters.length})</option>{SOURCE_KINDS.map((kind) => <option value={kind} key={kind}>{SOURCE_KIND_LABELS[kind].filter} ({organizerCounts.get(kind) ?? 0})</option>)}</select></label>
-        <label className="teen-toggle"><input type="checkbox" checked={showTeens} onChange={(event) => { setShowTeens(event.target.checked); setLimit(PAGE_SIZE); }} /><span><b>Include teen-only</b><small>Hidden by default</small></span></label>
-        <button className="clear-button" type="button" onClick={clearFilters}>Clear filters</button>
-      </section>
-
-      <section className="date-filter" aria-label="Plan by date range">
-        <div className="date-filter-copy"><strong>Plan ahead</strong><span>{futureCoverageMessage}</span></div>
-        <div className="range-options" role="group" aria-label="Planning horizon">
-          {CALENDAR_RANGE_OPTIONS.map((days) => <button type="button" key={days} className={rangeDays === days ? 'active' : ''} aria-pressed={rangeDays === days} onClick={() => { setRangeDays(days); setMonth('all'); setDate('all'); setLimit(PAGE_SIZE); }}><b>{days} days</b><span>{countsByRange.get(days) ?? 0}</span></button>)}
+        <aside aria-label="Choose events" data-open={panel}>
+          <section className="date-picker" id="dates" aria-label="Calendar">
+            <div className="month-nav">
+              <h2 aria-live="polite">{formatMonth(selectedMonth)}</h2>
+              <button type="button" disabled={monthIndex <= 0} aria-label="Previous month" onClick={() => setCalendarMonth(months[monthIndex - 1])}><Arrow back /></button>
+              <button type="button" disabled={monthIndex >= months.length - 1} aria-label="Next month" onClick={() => setCalendarMonth(months[monthIndex + 1])}><Arrow /></button>
+            </div>
+            <div className="days">
+              {['Su','Mo','Tu','We','Th','Fr','Sa'].map(name => <span key={name} aria-hidden="true">{name}</span>)}
+              {Array.from({length:daysInMonth}, (_,i) => {
+                const key = selectedMonth + '-' + String(i + 1).padStart(2, '0');
+                const n = countsByDate.get(key) ?? 0;
+                const available = dateInfo.has(key);
+                const chosen = date === key || (weekend && key >= saturday && key <= sunday) || key.startsWith(month) || (!hasSelection && rangeDays < daily && key >= first && key < visibleEndExclusive);
+                return <button type="button" key={key} style={i ? undefined : {gridColumnStart:offset+1}}
+                  disabled={!available} className={n ? 'has-events' : ''} aria-pressed={chosen}
+                  aria-label={(dateInfo.get(key)?.label || key) + ', ' + n + (n === 1 ? ' event' : ' events')}
+                  title={available ? n + (n === 1 ? ' event' : ' events') : undefined}
+                  onClick={() => pickDate(date === key ? 'all' : key)}>{i+1}</button>;
+              })}
+            </div>
+            <div className="month-links">
+              <button type="button" className="link" onClick={() => pickDate('all',selectedMonth)}>All of {formatMonth(selectedMonth).split(' ')[0]} ({countsByMonth.get(selectedMonth) ?? 0})</button>
+              {hasSelection && <button type="button" className="link" onClick={() => pickRange(daily)}>All dates</button>}
+            </div>
+          </section>
+          <section id="filters" className="filters" aria-label="Filter events">
+            <div className="filter-head"><h2>Filters</h2><button type="button" className="link" onClick={clearFilters}>Clear all</button></div>
+            <label>Distance from 60457
+              <select value={radius} onChange={e => {setRadius(e.target.value); setLimit(PAGE_SIZE);}}>
+                {['5','10','15'].map(m => <option key={m} value={m}>Within {m} miles</option>)}
+              </select>
+            </label>
+            <label>Activity
+              <select value={category} onChange={e => {setCategory(e.target.value); setLimit(PAGE_SIZE);}}>
+                <option value="all">All activities</option>
+                {categories.map(item => <option value={item} key={item}>{item}</option>)}
+              </select>
+            </label>
+            <label>Organizer
+              <select value={sourceKind} onChange={e => {setSourceKind(e.target.value as SourceKind | 'all'); setLimit(PAGE_SIZE);}}>
+                <option value="all">All organizers ({filteredByOtherFilters.length})</option>
+                {SOURCE_KINDS.map(kind => <option value={kind} key={kind}>{sourceLabels[kind]} ({organizerCounts.get(kind) ?? 0})</option>)}
+              </select>
+            </label>
+            <label className="teens"><input type="checkbox" checked={showTeens} onChange={e => {setShowTeens(e.target.checked); setLimit(PAGE_SIZE);}} />Include teen-only events</label>
+            <button type="button" className="apply" onClick={() => setPanel(null)}>Show {count.toLocaleString('en-US')} {count === 1 ? 'event' : 'events'}</button>
+          </section>
+        </aside>
+        <div className="agenda">
+          <label className="search">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" aria-label="Search events" value={query} placeholder="Search events, libraries or towns" onChange={e => {setQuery(e.target.value); setLimit(PAGE_SIZE);}}/>
+          </label>
+          <div className="results-bar">
+            <div className="ranges" role="group" aria-label="Date range">
+              <button type="button" aria-pressed={weekend} onClick={() => {pickDate('all','all',!weekend);setCalendarMonth((weekday === 0 ? first : saturday).slice(0,7));}}>This weekend</button>
+              {CALENDAR_RANGE_OPTIONS.map(days => <button type="button" key={days} aria-pressed={rangeDays === days && !hasSelection} onClick={() => pickRange(days)} title={(countsByRange.get(days) ?? 0) + ' events'}>{days} days</button>)}
+            </div>
+            <span className="total" role="status">{count.toLocaleString('en-US')} {count === 1 ? 'event' : 'events'}{activeDay && ' · ' + activeDay}</span>
+          </div>
+          {example && <p className="snapshot">Saved calendar for {from} – {dateInfo.get(addDays(first,daily-1))?.shortLabel}</p>}
+          {!standalone && (data.health !== 'current' || retryError) && <div className="snapshot">
+            {retryError || data.message} <button type="button" className="link" onClick={retry} disabled={refreshing}>{refreshing ? 'Checking…' : 'Try again'}</button>
+          </div>}
+          {Array.from(grouped, ([day, items]) => (
+            <section key={day} className="day-group" aria-labelledby={'day-' + day}>
+              <h2 id={'day-' + day}>{dateInfo.get(day)?.label}</h2>
+              {items.map(event => {
+                const key = event.id + event.startLocal;
+                const time = formatEventTime(event);
+                const duration = formatDuration(event);
+                const source = event.source.split(' · via ')[0];
+                const open = expanded === key;
+                const info = 'event-' + visible.indexOf(event);
+                return <article className="listing" key={key}>
+                  <div className="line">
+                    <time dateTime={event.allDay ? day : event.startLocal}>{time.time} {time.period && <span>{time.period}</span>}</time>
+                    <div className="what">
+                      <h3><button type="button" aria-controls={info} aria-expanded={open} onClick={() => setExpanded(open ? '' : key)}>{event.title}</button></h3>
+                      <p>{source} <span>· {event.distance.toFixed(1)} mi</span></p>
+                      {event.scheduleNotice && <strong className="notice">Schedule change</strong>}
+                    </div>
+                    <div className="who">
+                      <span>{event.ages === 'Family / all ages' || event.ages === 'Ages 0–99' ? 'All ages' : event.ages}</span>
+                      <span className={event.registrationStatus.includes('closed') ? 'notice' : ''}>{event.registrationStatus}</span>
+                    </div>
+                    <span className="expand" aria-hidden="true"><Arrow /></span>
+                  </div>
+                  <div id={info} className="details" hidden={!open}>
+                    {open && <>
+                      {event.scheduleNotice && <p className="notice">{event.scheduleNotice}</p>}
+                      {event.description && <p>{event.description}</p>}
+                      <dl>
+                        <div><dt>When</dt><dd>{formatEventDateTime(event)}{!event.allDay && duration !== 'Time listed' && ' · ' + duration}</dd></div>
+                        <div><dt>Where</dt><dd>{event.venue || source}{event.address && <><br/>{event.address}</>}</dd></div>
+                        <div><dt>Activity</dt><dd>{event.category} · {event.sourceKind}</dd></div>
+                        <div><dt>Source</dt><dd>{event.source}</dd></div>
+                      </dl>
+                      <a href={event.registrationUrl || event.url} target="_blank" rel="noopener noreferrer">Open event page <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+                    </>}
+                  </div>
+                </article>;
+              })}
+            </section>
+          ))}
+          {!count && <div className="empty"><h2>No events found</h2><p>Try another day or a larger search area.</p><button type="button" className="link" onClick={clearFilters}>Clear all filters</button></div>}
+          {limit < count && <button className="more" type="button" onClick={() => setLimit(n => n + PAGE_SIZE)}>Show {Math.min(PAGE_SIZE, count-limit)} more events</button>}
         </div>
-        <label><span>Month</span><select value={month} onChange={(event) => { setMonth(event.target.value); setDate('all'); setLimit(PAGE_SIZE); }}><option value="all">All months</option>{months.map((item) => <option value={item} key={item}>{formatMonth(item)} ({countsByMonth.get(item) ?? 0})</option>)}</select></label>
-        <label><span>Exact event date</span><select value={date} onChange={(event) => { setDate(event.target.value); setMonth('all'); setLimit(PAGE_SIZE); }}><option value="all">Any event date</option>{eventDates.map((item) => <option value={item.key} key={item.key}>{item.label}, {item.key.slice(0, 4)} ({countsByDate.get(item.key) ?? 0})</option>)}</select></label>
-      </section>
-
-      <section className="results" aria-labelledby="results-title">
-        <div className="results-heading"><div><p className="kicker">Saved event listings</p><h2 id="results-title">{resultHeading}</h2></div><span aria-live="polite">Showing {Math.min(limit, filteredEvents.length)} of {filteredEvents.length}</span></div>
-        {filteredEvents.length ? <div className="event-grid">
-          {filteredEvents.slice(0, limit).map((event) => {
-            const time = formatEventTime(event);
-            return <article className="event-card" key={`${event.source}|${event.id}|${event.startLocal}`}>
-              <div className="event-date"><span>{formatShortDate(event.dateKey)}</span><strong>{time.time}{time.period && <small> {time.period}</small>}</strong></div>
-              <div className="event-body">
-                <div className="event-tags"><span className={`source-badge ${SOURCE_KIND_LABELS[event.sourceKind].className}`}>{SOURCE_KIND_LABELS[event.sourceKind].badge}</span><span>{event.ages}</span><span>{event.category}</span>{event.scheduleNotice && <span className="warning">Schedule update</span>}</div>
-                <h3>{event.title}</h3>
-                <p><b>{event.source}</b>{event.venue && event.venue !== event.source ? ` · ${event.venue}` : ''}</p>
-                <dl><div><dt>Distance</dt><dd>{event.distance.toFixed(1)} mi</dd></div><div><dt>Signup</dt><dd>{event.registrationStatus}</dd></div></dl>
-                <button type="button" onClick={(click) => openDialog(event, click.currentTarget)}>View details</button>
-              </div>
-            </article>;
-          })}
-        </div> : <div className="empty-state"><strong>No events match these filters.</strong><p>Try all dates, a wider distance, or clear the search.</p><button type="button" onClick={clearFilters}>Clear filters</button></div>}
-        {limit < filteredEvents.length && <button className="more-button" type="button" onClick={() => setLimit((value) => value + PAGE_SIZE)}>Show {Math.min(PAGE_SIZE, filteredEvents.length - limit)} more events</button>}
-      </section>
       </main>
-      <footer><strong>Library Loop</strong><span>{example ? 'This sample preserves the original schedule. Check the organizer’s page before making plans.' : 'Updated daily from public calendar listings. Organizers control availability and last-minute changes.'}</span><a href={standalone ? '#sources' : '/sources'}>{standalone ? 'Source report' : 'Sources & technology'}</a></footer>
-      {selected && <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) closeDialog(); }}>
-        <section ref={dialogRef} className="event-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
-          <button ref={closeRef} className="dialog-close" type="button" onClick={closeDialog} aria-label="Close event details">×</button>
-          <p className="kicker">{selected.sourceKind} · {selected.sourceKind === 'Family guide' ? 'discovery listing' : 'official organizer listing'}</p>
-          <h2 id="dialog-title">{selected.title}</h2>
-          <div className="dialog-tags"><span>{selected.ages}</span><span>{selected.category}</span><span>{formatDuration(selected)}</span></div>
-          {selected.scheduleNotice && <div className="dialog-warning">{selected.scheduleNotice}</div>}
-          <dl className="event-facts">
-            <div><dt>When</dt><dd>{formatEventDateTime(selected)}</dd></div>
-            <div><dt>Where</dt><dd>{selected.venue}<br /><small>{selected.address}</small></dd></div>
-            <div><dt>Distance</dt><dd>{selected.distance.toFixed(1)} miles from 60457</dd></div>
-            <div><dt>Signup</dt><dd>{selected.registrationStatus}</dd></div>
-            <div><dt>Source</dt><dd>{selected.source}</dd></div>
-          </dl>
-          <p className="event-description">{selected.description || 'The saved listing does not include a full description. Check the official page for current details.'}</p>
-          <a className="official-link" href={selected.registrationUrl || selected.url} target="_blank" rel="noopener noreferrer">Open official event page <span aria-hidden="true">↗</span></a>
-          <small className="disclaimer">Confirm availability and last-minute changes with the organizer.</small>
-        </section>
-      </div>}
+      <footer>
+        <span>{example ? 'Saved' : 'Updated'} {formatSavedAt(data.updatedAt)} · {data.sourceStatus.connected} of {data.sourceStatus.attempted} sources responded</span>
+        <a href={standalone ? '#sources' : '/sources'}>Source report</a>
+      </footer>
     </>
   );
 }
