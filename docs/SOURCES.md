@@ -2,7 +2,7 @@
 
 The calendar checks 85 feeds and 17 public library websites. Click a name to inspect the original page or feed. Some feeds return structured data and need query parameters. Counts reflect the [saved example](../README.md), including listings retained from earlier checks.
 
-[How collection works](SOURCES_AND_TECH.md) · [Changes by source](../workflow/output/source_changes.csv) · [Open the report offline](https://github.com/nilkamal11/library-loop-60457/raw/refs/heads/main/docs/Source_report.html)
+[How collection works](SOURCES_AND_TECH.md) · [Changes by source](../workflow/output/source_changes.csv) · [Open the interactive report](https://nilkamal11.github.io/library-loop-60457/example/#sources)
 
 ## Libraries (70)
 

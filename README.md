@@ -2,17 +2,21 @@
 
 I built Library Loop so my daughter and I could find something fun to do on a free afternoon. In Chicago’s southwest suburbs, the library in the next town can be closer than the other end of our own neighborhood. I wanted to see what was happening nearby without checking a dozen different calendars. Now I share one link with friends in the neighborhood when we make plans.
 
-**[Try the calendar](https://github.com/nilkamal11/library-loop-60457/archive/refs/heads/main.zip)** · [Read the case study](docs/CASE_STUDY.md) · [View the five-page PDF](docs/Library_Loop.pdf) · [Browse all 102 sources](docs/SOURCES.md) · [Review the R analysis](workflow/check_calendar.R)
+**[Open the calendar](https://nilkamal11.github.io/library-loop-60457/)** · [Check source coverage](https://nilkamal11.github.io/library-loop-60457/#sources) · [Recreate the case study search](https://nilkamal11.github.io/library-loop-60457/example/)
 
-![Two calendar results showing a library play session and a snow globe workshop, including time, distance and registration information](docs/event-sample.png)
+Search by date, distance, activity or organizer. Open an event to see the time, address and registration link. No sign-in or download is needed.
 
-## Explore the calendar
+[Read the case study](docs/CASE_STUDY.md) · [View the five-page PDF](docs/Library_Loop.pdf) · [Browse all 102 sources](docs/SOURCES.md) · [Review the R analysis](workflow/check_calendar.R)
 
-[Download the project ZIP](https://github.com/nilkamal11/library-loop-60457/archive/refs/heads/main.zip), unzip it and open **index.html** in a recent browser. The calendar and source report work offline. The example uses a saved 60-day window so the results stay reproducible. Check the organizer’s page for current availability.
+[![Two calendar results showing a library play session and a snow globe workshop, including time, distance and registration information](docs/event-sample.png)](https://nilkamal11.github.io/library-loop-60457/example/)
 
-Try the five-mile filter, then pick the 16th day of the saved window. Five options remain, including the two above. One came directly from Chicago Ridge Public Library. The other came through KiddoChicago, which pointed us to the Forest Preserve District of Cook County. I keep the source and the organizer separate so we know where to register.
+## Try the search we used
 
-Select **Source report** and filter by **Changed status**. Two sources stopped responding while their saved listings stayed visible. Counting events alone would have missed both failures.
+The [main calendar](https://nilkamal11.github.io/library-loop-60457/) refreshes after the overnight collection. Check the organizer’s page for last-minute changes. I also kept the [60-day example](https://nilkamal11.github.io/library-loop-60457/example/) behind the case study so you can repeat the search even as the calendar changes.
+
+In the [saved example](https://nilkamal11.github.io/library-loop-60457/example/), choose **Within 5 miles** and select the 16th day of the window. Five options remain, including the two above. One came directly from Chicago Ridge Public Library. The other came through KiddoChicago, which pointed us to the Forest Preserve District of Cook County. I keep the source and the organizer separate so we know where to register.
+
+Open the [example’s source report](https://nilkamal11.github.io/library-loop-60457/example/#sources) and filter by **Changed status**. Two sources stopped responding while their saved listings stayed visible. Counting events alone would have missed both failures.
 
 ## How the calendar works
 
@@ -45,7 +49,7 @@ The [workflow guide](workflow/README.md) explains the inputs and validation rule
 
 ## Run the application
 
-The download includes both the standalone example and the application that collects and stores new listings. The example needs no setup. To work on the application, use Node.js 22.18 or newer and pnpm 11.
+For an offline copy, [download the project ZIP](https://github.com/nilkamal11/library-loop-60457/archive/refs/heads/main.zip), unzip it and open **index.html**. To work on the application, use Node.js 22.18 or newer and pnpm 11.
 
 ```sh
 pnpm install --frozen-lockfile

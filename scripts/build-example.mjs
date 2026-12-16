@@ -13,7 +13,7 @@ write('docs/Source_report.html',report);
 
 const directory=['# Library Loop source directory','',
   'The calendar checks 85 feeds and 17 public library websites. Click a name to inspect the original page or feed. Some feeds return structured data and need query parameters. Counts reflect the [saved example](../README.md), including listings retained from earlier checks.','',
-  '[How collection works](SOURCES_AND_TECH.md) · [Changes by source](../workflow/output/source_changes.csv) · [Open the report offline](https://github.com/nilkamal11/library-loop-60457/raw/refs/heads/main/docs/Source_report.html)',''];
+  '[How collection works](SOURCES_AND_TECH.md) · [Changes by source](../workflow/output/source_changes.csv) · [Open the interactive report](https://nilkamal11.github.io/library-loop-60457/example/#sources)',''];
 for(const [type,name] of Object.entries({'Library':'Libraries','Park district':'Park districts','Recreation':'Recreation and arts','Forest preserve':'Nature and preserves','Family guide':'Family guides'})){
   const group=diff.rows.filter(s=>s.kind===type).sort((a,b)=>a.name.localeCompare(b.name,'en'));
   directory.push('## '+name+' ('+group.length+')','','| Source | Method | Status | Saved listings |','|---|---|---|---:|');
@@ -35,17 +35,17 @@ const bundle=await build({
     "import Calendar from './app/calendar-explorer.tsx';",
     "async function unpack(id){const raw=atob(document.getElementById(id).textContent);const bytes=Uint8Array.from(raw,x=>x.charCodeAt(0));return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}",
     "async function load(){const data=JSON.parse(await unpack('payload'));data.sourceStatus=data.status;data.requestedWindow=data.window;data.structuredSnapshot=data.window;",
-    "data.message='Explore the filters and saved listings. Check the organizer for current availability.';",
+    "data.message=data.published?'Check the organizer’s page for availability before you go.':'Explore the filters and saved listings. Check the organizer for current availability.';",
     "const list=document.getElementById('events'),report=document.getElementById('sources');",
-    "createRoot(list).render(<Calendar initialData={data} example={true}/>);",
+    "createRoot(list).render(<Calendar initialData={data} mode={data.published?'published':'example'}/>);",
     "document.querySelector('iframe').srcdoc=await unpack('audit');",
     "function select(){const show=location.hash==='#sources';list.hidden=show;report.hidden=!show;window.scrollTo(0,0)}",
     "window.addEventListener('hashchange',select);select()}",
-    "load().catch(()=>document.getElementById('events').textContent='Open this download in a recent version of Chrome, Edge, Firefox or Safari.');"
+    "load().catch(()=>document.getElementById('events').textContent='Open this calendar in a recent version of Chrome, Edge, Firefox or Safari.');"
   ].join('\n')}
 });
 const license=read('node_modules/react/LICENSE');
-const page=['<!doctype html><html lang="en"><head><meta charset="utf-8">',
+const page=['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="library-loop-calendar" content="1">',
   '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Library Loop | Saved calendar</title>',
   '<style>',read('app/globals.css'),
   '[hidden]{display:none!important}#sources>a{display:block;background:#153d54;color:white;padding:12px 4%;font-weight:700}#sources iframe{display:block;width:100%;border:0;height:calc(100dvh - 50px)}</style></head><body>',

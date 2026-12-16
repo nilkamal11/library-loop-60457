@@ -1,6 +1,18 @@
 # Running Library Loop
 
-## Explore the saved example
+## Use the calendar in a browser
+
+[Open the calendar](https://nilkamal11.github.io/library-loop-60457/) to see the latest published events, or visit the [saved example](https://nilkamal11.github.io/library-loop-60457/example/) to follow the case study. Both include an interactive source report and work without a GitHub account.
+
+## Publish on GitHub Pages
+
+I use [GitHub Actions](../.github/workflows/calendar.yml) to publish after the overnight checks. The job runs at 12:23 UTC daily, on changes to the main branch and on manual runs. It reads the public 60-day feed once. Browsing the calendar sends no requests to the collectors.
+
+For a new deployment, select GitHub Actions as the Pages source and set the repository variable `LIBRARY_LOOP_ORIGIN` to the HTTPS origin of your public calendar API. Run **Publish Library Loop** in Actions. The [publisher](../scripts/build-pages.mjs) verifies the date, event links, session keys and source counts before replacing the site. A failed check leaves the previous site online. Check the saved time and collection window on the calendar for freshness.
+
+Only the calendar, the separate case study example and aggregate source checks go into the Pages site. The next run compares source counts across overlapping days. Running it twice on the same day preserves the earlier comparison. No database key or collector upload token is needed.
+
+## Explore the saved example offline
 
 Open [index.html](../index.html) in a browser after unzipping the project. It bundles the React calendar, a fixed sample and the interactive source report. Opening an organizer link requires internet access. No event sites are contacted when you filter or search.
 

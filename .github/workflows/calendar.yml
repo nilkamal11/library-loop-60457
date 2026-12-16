@@ -1,0 +1,59 @@
+name: Publish Library Loop
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # After the Central time overnight collection and its recovery run.
+    - cron: '23 12 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: library-loop-pages
+  cancel-in-progress: false
+
+jobs:
+  calendar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.18.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:example
+      - run: node --test scripts/build-pages.test.mjs
+      - name: Verify the latest calendar and prepare the site
+        env:
+          LIBRARY_LOOP_ORIGIN: ${{ vars.LIBRARY_LOOP_ORIGIN }}
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: node scripts/build-pages.mjs
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: out
+
+  publish:
+    needs: calendar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the calendar
+        uses: actions/deploy-pages@v5
+        id: deployment

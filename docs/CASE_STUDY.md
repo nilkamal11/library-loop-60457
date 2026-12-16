@@ -2,7 +2,7 @@
 
 _A personal project for my family and friends in the neighborhood_
 
-[Download the calendar](https://github.com/nilkamal11/library-loop-60457/archive/refs/heads/main.zip)   •   [Browse all 102 sources](https://github.com/nilkamal11/library-loop-60457/blob/main/docs/SOURCES.md)   •   [View the code on GitHub](https://github.com/nilkamal11/library-loop-60457)
+[Open the calendar](https://nilkamal11.github.io/library-loop-60457/)   •   [Browse all 102 sources](https://github.com/nilkamal11/library-loop-60457/blob/main/docs/SOURCES.md)   •   [View the code on GitHub](https://github.com/nilkamal11/library-loop-60457)
 
 ## Why I built it
 
@@ -126,7 +126,7 @@ Some libraries show one month at a time. If the collector reads only the first p
 
 The accompanying [R script](../workflow/check_calendar.R) rebuilds the coverage table from the two collection records and matches **2,483 listings** to the source directory. Hiding teen-only events leaves **1,928**. Filtering to one day within five miles returns the **five listings** behind the example on the opening section.
 
-To explore the saved example, unzip the project and open index.html. Choose “Source report” and filter by “Changed status” to see the two sources in the comparison.
+Open the [saved example](https://nilkamal11.github.io/library-loop-60457/example/) in your browser to repeat our search. In the [source report](https://nilkamal11.github.io/library-loop-60457/example/#sources), select “Changed status” to see the two sources in the comparison.
 
 > The live collectors use TypeScript and JavaScript. To repeat the offline check, install the R package jsonlite and run Rscript check_calendar.R from the workflow folder.
 
