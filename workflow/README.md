@@ -29,3 +29,13 @@ The [comparison](output/source_changes.csv) uses only dates common to both windo
 The [family search](output/family_example.csv) uses day 16 of the sample and a five-mile radius with teen-only programs hidden. Times are local to Chicago. These are saved listings, so follow the organizer links to check availability.
 
 The assertions at the end refer to this specific sample. Updating the sample requires new inputs and a fresh reconciliation of the expected counts.
+
+## How much can one source change the totals?
+
+Run `Rscript source_mix.R` in this folder to run all five checks above and write three more tables. The [script](source_mix.R) holds dates constant and splits the change by source.
+
+- [Comparison](output/comparison.csv) shows the overall change, the source with the largest absolute change and all remaining sources together.
+- [Source mix](output/source_mix.csv) shows what the net change would be after subtracting each source’s assigned listings from both totals. This arithmetic does not rerun the original duplicate matching. A listing could appear under a different source if the calendar were collected again.
+- [Unchanged counts after failure](output/unchanged_after_failure.csv) identifies sources that stopped responding while the positive count of saved listings stayed the same.
+
+In this sample, KiddoChicago accounts for 86.6% of the net increase. The other sources together account for 165 more listings. Two sources stopped responding even though their counts held steady at ten and two.

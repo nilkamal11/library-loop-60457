@@ -46,10 +46,16 @@ Run these commands from the project root with R and the `jsonlite` package insta
 
 ```sh
 cd workflow
-Rscript check_calendar.R
+Rscript source_mix.R
 ```
 
 The [workflow guide](workflow/README.md) explains the inputs and validation rules. Inspect the [five family results](workflow/output/family_example.csv), [coverage table](workflow/output/coverage.csv), [daily totals](workflow/output/daily_counts.csv), [source counts](workflow/output/source_check.csv) or [changes by source](workflow/output/source_changes.csv) directly on GitHub.
+
+### Why a bigger count can be misleading
+
+Two runs covered 29 of the same days. The [number of saved listings](workflow/output/comparison.csv) for those days went from 444 to 1,677. KiddoChicago accounted for 1,068 of the 1,233 extra listings. Before calling that a busier month, I’d check what the guide covered and how many listings it shared with the other calendars.
+
+At the same time, [two sources stopped responding](workflow/output/unchanged_after_failure.csv) while their counts stayed exactly the same. I use [this R comparison](workflow/source_mix.R) to see both changes.
 
 ## Run the application
 
